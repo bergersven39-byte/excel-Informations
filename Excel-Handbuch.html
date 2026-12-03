@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-Handbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday study reference: calm, exact, quick to scan
+   IDEA an Excel workbook: green title band, formula bar as search, white sheets with gridlines
+   PICTURE the Spezialfilter working live: Liste, Kriterien, Dialog und Ergebnis als Mini-Tabellenblätter
+   COLOUR sheet green #0b5d3b band, white paper, ink #111a15; mint, pink, yellow mark criteria rows
+   TYPE Schibsted Grotesk 800 titles + Schibsted Grotesk text, IBM Plex Mono for formulas and cells
+   LAYOUT laptop: green band (title, chips, demo), then chapter sidebar + content; phone: stacked, chapter row scrolls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1611);
+--ink:light-dark(#111a15,#e4eee8);
+--mut:light-dark(#53635b,#9cb1a5);
+--line:light-dark(#d4dfd8,#26392f);
+--soft:light-dark(#eef6f1,#13241b);
+--hd:light-dark(#0b5d3b,#0d3a27);
+--g:light-dark(#0a6a43,#66d6a0);
+--c1:light-dark(#bfead1,#1f5a3d);
+--c2:light-dark(#ffd4df,#5f283a);
+--c3:light-dark(#ffe8a3,#5b4913);
+--mk:light-dark(#ffe066,#806a12);
+--bad:light-dark(#d6336c,#f06595);
+--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--g)}
+h1,h2,h3,h4{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+code{font-family:var(--mono);font-size:.93em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:4px 0 0;padding:10px 12px;background:var(--soft);border-radius:8px;font:15px/1.5 var(--mono);overflow-x:auto}
+kbd{font:500 14px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--soft);white-space:nowrap}
+mark{background:var(--mk);color:inherit;border-radius:3px}
+button{font-family:var(--sans)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.mut{color:var(--mut)}
+.top{position:sticky;top:0;z-index:30;background:var(--hd);color:#fff;border-bottom:1px solid rgb(255 255 255/.15)}
+.top .in,.hero .in,footer .in{max-width:1240px;margin:0 auto;padding-left:max(16px,3vw);padding-right:max(16px,3vw)}
+.top .in{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{flex:none}
+.sb{flex:1;max-width:760px;display:flex;align-items:center;height:48px;background:var(--bg);color:var(--ink);border-radius:10px;border:2px solid transparent;overflow:hidden}
+.sb:focus-within{border-color:var(--c3)}
+.fx{align-self:stretch;display:flex;align-items:center;padding:0 13px;border-right:1px solid var(--line);font:italic 600 17px Georgia,"Times New Roman",serif;color:var(--mut)}
+#q{flex:1;height:100%;border:0;outline:0;background:transparent;color:inherit;font:16px var(--sans);padding:0 12px}
+#q::-webkit-search-cancel-button{display:none}
+.clr{border:0;background:none;color:var(--mut);font-size:24px;line-height:1;width:44px;height:44px;cursor:pointer}
+.kb{margin-right:10px;color:var(--mut)}
+.hero{background:var(--hd);color:#fff}
+.hero .in{padding-top:clamp(22px,3.5vw,44px);padding-bottom:clamp(26px,4vw,52px)}
+.hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 48px;align-items:end}
+.hero h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+.lead{font-size:18px;line-height:1.5;margin:14px 0 0;max-width:60ch;color:rgb(255 255 255/.9)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips>span{width:100%;font-size:14px;color:rgb(255 255 255/.8)}
+.chip{font-weight:600;font-size:15px;color:#fff;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.42);border-radius:99px;padding:0 15px;min-height:40px;cursor:pointer}
+.chip:hover{background:#fff;color:#0b5d3b}
+.demo{margin-top:clamp(20px,3vw,32px);background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(14px,2.2vw,24px)}
+.dh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.dh h2{font-size:22px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.dex{margin:12px 0 16px;max-width:80ch}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.sh{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.sht{font-weight:600;font-size:14px;padding:8px 10px;background:var(--soft);border-bottom:1px solid var(--line)}
+.ms{border-collapse:collapse;border-style:hidden;width:100%;font:13.5px var(--mono)}
+.ms th,.ms td{border:1px solid var(--line);padding:4px 7px;text-align:left;white-space:nowrap}
+.ms thead th{background:var(--soft);color:var(--mut);font-weight:500;text-align:center;font-size:13px;padding:2px 6px}
+.ms tbody th{background:var(--soft);color:var(--mut);font-weight:500;text-align:center;font-size:13px;width:30px}
+.ms .hd td{font:600 14px var(--sans)}
+.ms .k0 td,.ms th.k0{background:var(--c1);color:var(--ink)}
+.ms .k1 td,.ms th.k1{background:var(--c2);color:var(--ink)}
+.ms .k2 td,.ms th.k2{background:var(--c3);color:var(--ink)}
+.ms .no td{color:var(--mut)}
+.dlg .bd{display:grid;gap:7px;padding:10px 12px;font-size:14px}
+.rad::before,.cbx::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--mut);border-radius:50%;margin-right:7px;vertical-align:-2px}
+.rad.on::before{border-color:var(--g);background:radial-gradient(circle,var(--g) 0 40%,transparent 46%)}
+.cbx::before{border-radius:3px}
+.fld{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;margin:4px 0}
+.box{font:13.5px var(--mono);border:1px solid var(--line);border-radius:5px;padding:3px 7px;background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.okb{justify-self:end;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:2px 18px;background:var(--soft)}
+.df{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-weight:600}
+.df .cp{border:1px solid var(--line);border-radius:8px}
+.lay{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw);display:grid;gap:0 48px}
+#toc ul{list-style:none;margin:0;padding:0}
+#toc a{display:block;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:8px}
+#toc a:hover{color:var(--g)}
+#toc a.on{background:var(--soft);color:var(--g);font-weight:700}
+#toc a.off{opacity:.35}
+#toc .lab{margin:0 0 8px 10px;font-size:14px;font-weight:600;color:var(--mut)}
+main{padding:8px 0 48px}
+.sinfo{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;margin:22px 0 0;padding:4px 14px;border-radius:10px;background:var(--soft);font-weight:600}
+.lnk{border:0;background:none;color:var(--g);font-weight:600;font-size:15.5px;min-height:44px;cursor:pointer;text-decoration:underline}
+.none{padding:18px 0;max-width:60ch}
+.sec{padding-top:36px}
+.sec>h2{font-size:clamp(28px,3.2vw,38px);font-weight:800;margin-bottom:6px}
+.sint{color:var(--mut);font-size:17px;max-width:68ch;margin:8px 0 14px}
+body.srch .sint,body.srch #hero{display:none}
+.e{padding:22px 0 20px;border-top:1px solid var(--line)}
+.e h3{font-size:21px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
+.e h4{font-size:17px;font-weight:700;margin:18px 0 6px}
+.e p,.e ul,.e ol{max-width:74ch}
+.e p{margin:8px 0}
+.e ul,.e ol{margin:8px 0;padding-left:22px}
+.e li{margin:6px 0}
+.z{font-size:13px;font-weight:600;line-height:1.6;background:var(--c2);color:var(--ink);border-radius:99px;padding:0 9px;letter-spacing:0;white-space:nowrap}
+.tbl{overflow-x:auto;margin:10px 0}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--soft);font-size:14.5px;font-weight:600}
+.tbl td .f{margin:0}
+.mx td:not(:first-child),.mx th:not(:first-child){text-align:center}
+.f{display:flex;align-items:stretch;max-width:680px;margin:6px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.f code{flex:1;display:flex;align-items:center;background:none;border-radius:0;padding:9px 12px;font-size:15px}
+.cp{flex:none;font-weight:600;font-size:14px;color:var(--g);background:var(--soft);border:0;border-left:1px solid var(--line);padding:0 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.cp:hover,.cp.ok{background:var(--c1);color:var(--ink)}
+.cw{margin:10px 0}
+.cw .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:560px;margin-bottom:6px;font-size:14px;color:var(--mut)}
+.cw .cp{border:1px solid var(--line);border-radius:8px}
+.scroll{overflow-x:auto}
+.crit{border-collapse:collapse;font:15px var(--mono)}
+.crit td{border:1px solid var(--line);padding:6px 12px;min-width:96px;height:38px;white-space:nowrap}
+.crit tr:first-child td{background:var(--soft);font:600 14.5px var(--sans)}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.note.y{background:color-mix(in srgb,var(--c3) 60%,var(--bg))}
+.rules{display:grid;gap:8px;margin:10px 0;max-width:820px}
+.rules div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.rules div:first-child{background:var(--c1)}
+.rules div:nth-child(2){background:var(--c2)}
+.rules b{font-size:19px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 32px}
+.rin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}
+.rin label{font-weight:600}
+.rin input{font:16px var(--mono);height:44px;width:12em;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;max-width:640px;margin:10px 0}
+.io>div>span{font-size:14px}
+.lad{list-style:none;padding:0!important;margin:14px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;max-width:none!important}
+.lad li{margin:0;background:var(--soft);border-radius:10px;padding:12px}
+.lad li:nth-child(1){min-height:118px}
+.lad li:nth-child(2){min-height:144px}
+.lad li:nth-child(3){min-height:170px}
+.lad li:nth-child(4){min-height:196px;background:var(--c1)}
+.lad b{display:block;font-size:18px}
+.lad code{display:inline-block;margin:6px 0;background:var(--bg)}
+.lad span{display:block;font-size:14px;color:var(--mut)}
+.venn{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.venn figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px 8px 6px;text-align:center}
+.venn svg{display:block;width:100%;height:auto}
+.venn figcaption{font-size:14px;font-weight:600;margin-top:2px}
+.vu{fill:none;stroke:var(--mut)}
+.vf{fill:var(--c1)}
+.vo{fill:none;stroke:var(--ink);stroke-width:1.6}
+.vt{font:600 14px var(--sans);fill:var(--ink)}
+.ci{display:block;width:44px;height:30px;color:var(--g)}
+.mis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:12px 0}
+.mc{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mc figcaption{font-weight:600;font-size:15px;margin-bottom:28px}
+.plot{height:120px;display:flex;align-items:flex-end;gap:20px;padding:0 14px;border-left:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut)}
+.plot div{flex:1;background:var(--g);border-radius:3px 3px 0 0;position:relative}
+.plot span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:600 14px var(--sans);padding-bottom:2px}
+.mc.bad .plot div{background:var(--bad)}
+.axl{display:flex;gap:20px;padding:4px 14px 0 16px;font-size:13px;color:var(--mut)}
+.axl span{flex:1;text-align:center}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin:12px 0;max-width:820px}
+.calc textarea{width:100%;min-height:136px;font:16px var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+#nout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-content:start}
+#nout div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+#nout b{font:600 16px var(--mono);white-space:nowrap}
+#nout p{grid-column:1/-1;margin:8px 0 0;font-size:14px}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--g);min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 8px}
+footer{background:var(--hd);color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:15px}
+footer a{color:#fff;font-weight:600}
+@media(min-width:1000px){
+.lay{grid-template-columns:212px minmax(0,1fr)}
+#toc{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow:auto;padding:30px 0 20px}
+#toc a{padding:8px 10px}
+}
+@media(max-width:999px){
+#toc{overflow-x:auto;padding:14px 0 4px}
+#toc .lab{display:none}
+#toc ul{display:flex;gap:8px;width:max-content}
+#toc a{white-space:nowrap;padding:0 14px;line-height:40px;border:1px solid var(--line);border-radius:99px}
+}
+@media(max-width:860px){.hg{grid-template-columns:1fr}}
+@media(max-width:760px){.lad{grid-template-columns:1fr 1fr}.lad li{min-height:0!important}}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+@media(max-width:600px){
+.brand span,.kb,.chip.x{display:none}
+.tbl table{font-size:14.5px}
+.stack thead{display:none}
+.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.stack td:first-child{font-weight:700}
+.stack td:first-child::before,.stack td:empty{display:none}
+.rules div{grid-template-columns:1fr}
+.mis{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){.ms tr[class^=k] td{animation:hl .6s ease-out}@keyframes hl{from{background:var(--bg)}}}
+</style>
+</head>
+<body>
+<header class="top" id="kopf">
+ <div class="in">
+  <a class="brand" href="#kopf" aria-label="Excel-Handbuch, nach oben">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="6" fill="#fff"/><rect x="11" y="11" width="9" height="9" fill="#ffd34d"/><path d="M1 11h28M1 20h28M11 1v28M20 1v28" stroke="#0b5d3b" stroke-width="1.6"/><rect x="11" y="11" width="9" height="9" fill="none" stroke="#0b5d3b" stroke-width="2.4"/></svg>
+   <span>Excel-Handbuch</span>
+  </a>
+  <div class="sb">
+   <span class="fx" aria-hidden="true">fx</span>
+   <input id="q" type="search" placeholder="Suchen, z. B. Spezialfilter, Mittelwert, Platzhalter" autocomplete="off" spellcheck="false" aria-label="Im Handbuch suchen">
+   <button class="clr" id="clr" type="button" aria-label="Suche löschen" hidden>×</button>
+   <kbd class="kb" title="Taste / springt in die Suche">/</kbd>
+  </div>
+ </div>
+</header>
+
+<div class="hero" id="hero">
+ <div class="in">
+  <div class="hg">
+   <div>
+    <h1>Daten analysieren mit Excel</h1>
+    <p class="lead">Nachschlagewerk für die Datenanalyse in Excel: Spezialfilter, Hilfsspalten, Daten aufbereiten, Statistik und Diagramme. Formeln und Kriterien kopierst du mit einem Klick.</p>
+   </div>
+   <div class="chips">
+    <span>Oft gesucht</span>
+    <button class="chip" type="button" data-q="Spezialfilter">Spezialfilter</button>
+    <button class="chip" type="button" data-q="untereinander">UND / ODER</button>
+    <button class="chip" type="button" data-q="Hilfsspalte">Hilfsspalte</button>
+    <button class="chip x" type="button" data-q="Platzhalter">Platzhalter *</button>
+    <button class="chip" type="button" data-q="Mittelwert">Mittelwert</button>
+    <button class="chip" type="button" data-q="Skala">Skalenniveau</button>
+    <button class="chip" type="button" data-q="Diagramm">Diagrammtyp</button>
+    <button class="chip x" type="button" data-q="CSV">CSV importieren</button>
+    <button class="chip x" type="button" data-q="Qualität">Datenqualität</button>
+    <button class="chip x" type="button" data-q="Fehler">Fehlermeldungen</button>
+   </div>
+  </div>
+  <div class="demo">
+   <div class="dh">
+    <h2>So liest Excel den Kriterienbereich</h2>
+    <div class="seg" role="group" aria-label="Beispiel wählen">
+     <button type="button" data-m="und" aria-pressed="true">UND</button>
+     <button type="button" data-m="oder" aria-pressed="false">ODER</button>
+     <button type="button" data-m="kombi" aria-pressed="false">UND + ODER</button>
+     <button type="button" data-m="bis" aria-pressed="false">Von–bis</button>
+    </div>
+   </div>
+   <p class="dex" id="dex">Bern UND mindestens 18: Beide Bedingungen stehen nebeneinander in derselben Zeile, also müssen beide zutreffen.</p>
+   <div class="sheets" id="sheets"></div>
+   <div class="df"><span id="dnames"></span><button class="cp" id="dcp" type="button">Kriterien als Zellen kopieren</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="lay">
+<nav id="toc" aria-label="Kapitel">
+ <p class="lab">Kapitel</p>
+ <ul>
+  <li><a href="#spezialfilter">Spezialfilter</a></li>
+  <li><a href="#wm">WM-Aufgaben</a></li>
+  <li><a href="#autofilter">Autofilter &amp; Hilfsspalten</a></li>
+  <li><a href="#aufbereiten">Daten aufbereiten</a></li>
+  <li><a href="#grundlagen">Daten &amp; Qualität</a></li>
+  <li><a href="#statistik">Skalen &amp; Statistik</a></li>
+  <li><a href="#diagramme">Diagramme</a></li>
+  <li><a href="#formeln">Formeln &amp; Fehler</a></li>
+  <li><a href="#kuerzel">Menüs &amp; Kürzel</a></li>
+  <li><a href="#probe">Probeprüfung</a></li>
+ </ul>
+</nav>
+
+<main id="main">
+<div class="sinfo" id="sinfo" role="status" hidden><span id="scount"></span><button class="lnk" id="sclr" type="button">Suche löschen</button></div>
+<div class="none" id="none" hidden><p>Nichts gefunden. Versuch ein anderes Wort, zum Beispiel «Filter», «Formel», «Skala» oder «Diagramm».</p></div>
+
+<!-- ============ SPEZIALFILTER ============ -->
+<section class="sec" id="spezialfilter">
+<h2>Spezialfilter</h2>
+<p class="sint">Das wichtigste Werkzeug für Filter mit mehreren Bedingungen. Mit dem Spezialfilter (Daten → Erweitert) verknüpfst du Bedingungen über mehrere Spalten mit UND und ODER und kopierst das Ergebnis an eine andere Stelle.</p>
+
+<article class="e" id="regel" data-k="regel grundregel merksatz nebeneinander untereinander und oder zwei grenzen gleiche überschrift leere zelle kriterienbereich">
+<h3>Die Grundregel</h3>
+<div class="rules">
+ <div><b>Nebeneinander = UND</b><span>Bedingungen in derselben Zeile müssen alle gleichzeitig zutreffen.</span></div>
+ <div><b>Untereinander = ODER</b><span>Jede Zeile ist eine eigene Möglichkeit. Es reicht, wenn eine Zeile zutrifft.</span></div>
+ <div><b>Gleiche Überschrift 2×</b><span>Zwei Grenzen für dieselbe Spalte, z. B. Alter &gt;=18 und Alter &lt;=30 nebeneinander.</span></div>
+ <div><b>Leere Zelle = egal</b><span>In dieser Zeile gilt für diese Spalte keine Bedingung.</span></div>
+</div>
+</article>
+
+<article class="e" id="bereiche" data-k="listenbereich kriterienbereich ausgabebereich kopieren nach drei bereiche zielbereich">
+<h3>Die drei Bereiche</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Bereich</th><th>Was hinein gehört</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td>Listenbereich</td><td>Die ganze Datentabelle mit Überschriften, inklusive Hilfsspalten</td><td><div class="f"><code>$A$1:$C$7</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Kriterienbereich</td><td>Kopierte Überschriften und die Bedingungen darunter, ohne leere Zeile</td><td><div class="f"><code>$E$1:$F$2</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Kopieren nach</td><td>Eine freie Startzelle für das Ergebnis; alte Ausgabe vorher löschen</td><td><div class="f"><code>$H$1</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div>
+<p>Den Kriterienbereich ausserhalb der Datentabelle anlegen, am besten mit einer leeren Spalte Abstand. Liegt er direkt daneben (z. B. P neben O), den Listenbereich im Fenster genau prüfen.</p>
+</article>
+
+<article class="e" id="schritte" data-k="anleitung schritt für schritt vorgehen erweitert dialog fenster daten sortieren filtern ok an eine andere stelle kopieren ausführen">
+<h3>Schritt für Schritt in Excel</h3>
+<ol>
+<li>Die benötigten Überschriften aus der Tabelle <b>kopieren</b> und in einen freien Bereich einfügen.</li>
+<li>Bedingungen darunter eintragen: nebeneinander = UND, untereinander = ODER.</li>
+<li>In die Datentabelle klicken → <b>Daten → Sortieren und Filtern → Erweitert</b>.</li>
+<li><b>An eine andere Stelle kopieren</b> wählen.</li>
+<li><b>Listenbereich:</b> ganze Tabelle inklusive Überschriften und Hilfsspalten. Prüfen, ob Excel richtig markiert hat.</li>
+<li><b>Kriterienbereich:</b> Überschriften und alle Kriterienzeilen, keine leere Zeile.</li>
+<li><b>Kopieren nach:</b> eine freie Zelle → OK → Ergebnis kontrollieren.</li>
+</ol>
+<p class="note">Kriterien geändert? Alte Ausgabe löschen und den Spezialfilter neu ausführen. Er aktualisiert sich nicht von selbst.</p>
+</article>
+
+<article class="e" id="operatoren" data-k="operatoren vergleichsoperatoren übersetzen mindestens höchstens mehr als weniger als über unter ab bis maximal ungleich nicht ausser gleich grösser kleiner">
+<h3>Aufgabentext in Kriterien übersetzen</h3>
+<div class="tbl"><table>
+<thead><tr><th>Im Aufgabentext</th><th>Eintrag</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td>mindestens, ab, nicht weniger als</td><td><code>&gt;=</code></td><td><code>&gt;=18</code></td></tr>
+<tr><td>mehr als, über, grösser als</td><td><code>&gt;</code></td><td><code>&gt;20</code></td></tr>
+<tr><td>höchstens, bis, maximal</td><td><code>&lt;=</code></td><td><code>&lt;=30</code></td></tr>
+<tr><td>weniger als, unter, kleiner als</td><td><code>&lt;</code></td><td><code>&lt;18</code></td></tr>
+<tr><td>genau, gleich</td><td>Wert direkt</td><td><code>Bern</code> oder <code>0</code></td></tr>
+<tr><td>nicht, ungleich, ausser</td><td><code>&lt;&gt;</code></td><td><code>&lt;&gt;Italien</code></td></tr>
+<tr><td>von … bis … (inklusive)</td><td>gleiche Überschrift 2×</td><td><code>&gt;=2</code> und <code>&lt;=4</code></td></tr>
+<tr><td>nicht leer <span class="z">Zusatz</span></td><td><code>&lt;&gt;</code> allein</td><td><code>&lt;&gt;</code></td></tr>
+</tbody></table></div>
+<p>«Mehr als 2» heisst <code>&gt;2</code>, also ab 3. «Mindestens 2» heisst <code>&gt;=2</code>. Gross- und Kleinschreibung spielt keine Rolle.</p>
+</article>
+
+<article class="e" id="platzhalter" data-k="platzhalter sternchen stern fragezeichen wildcard beginnt mit endet mit enthält genau exakt text">
+<h3>Platzhalter und Text</h3>
+<div class="tbl"><table>
+<thead><tr><th>Eintrag</th><th>Bedeutung</th><th>Findet zum Beispiel</th></tr></thead>
+<tbody>
+<tr><td><code>S*</code></td><td>beginnt mit S</td><td>Sion, Solothurn, St. Gallen</td></tr>
+<tr><td><code>*n</code></td><td>endet mit n</td><td>Bern, Thun, Luzern</td></tr>
+<tr><td><code>*ol*</code></td><td>enthält «ol»</td><td>Solothurn</td></tr>
+<tr><td><code>T?m</code></td><td>? steht für genau ein Zeichen</td><td>Tim, Tom</td></tr>
+</tbody></table></div>
+<p class="note y"><b>Wichtig</b> <span class="z">Zusatz</span> Text ohne Operator bedeutet beim Spezialfilter «beginnt mit». <code>Bern</code> findet also auch «Berner Oberland». Nur genau «Bern» findest du mit dieser Eingabe in der Kriterienzelle:</p>
+<div class="f"><code>="=Bern"</code><button class="cp" type="button">Kopieren</button></div>
+</article>
+
+<article class="e" id="vorlagen" data-k="vorlage vorlagen kopieren einfügen zellen kriterien übernehmen strg v">
+<h3>Kriterien-Vorlagen: so übernimmst du sie</h3>
+<p>«Zellen kopieren» klicken → in Excel die erste Zelle des Kriterienbereichs anklicken → <kbd>Strg</kbd>+<kbd>V</kbd>. Die Werte landen automatisch in den richtigen Zellen. Danach prüfen, ob die Überschriften genau so heissen wie in deiner Tabelle.</p>
+</article>
+
+<div class="tg">
+<article class="e" data-k="vorlage und bern älter als 20 wohnort alter nebeneinander">
+<h3>UND: Bern und älter als 20</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Wohnort</td><td>Alter</td></tr><tr><td>Bern</td><td>&gt;20</td></tr></table></div></div>
+<p>Beide Bedingungen in einer Zeile: Beide müssen zutreffen.</p>
+</article>
+
+<article class="e" data-k="vorlage oder bern älter als 20 wohnort alter untereinander">
+<h3>ODER: Bern oder älter als 20</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Wohnort</td><td>Alter</td></tr><tr><td>Bern</td><td></td></tr><tr><td></td><td>&gt;20</td></tr></table></div></div>
+<p>Untereinander: Eine der beiden Bedingungen reicht.</p>
+</article>
+
+<article class="e" data-k="vorlage kombination und oder bern ab 18 zürich ab 25 wohnort alter">
+<h3>UND + ODER: Bern ab 18 oder Zürich ab 25</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Wohnort</td><td>Alter</td></tr><tr><td>Bern</td><td>&gt;=18</td></tr><tr><td>Zürich</td><td>&gt;=25</td></tr></table></div></div>
+<p>UND innerhalb jeder Zeile, ODER zwischen den Zeilen.</p>
+</article>
+
+<article class="e" data-k="vorlage von bis bereich zwischen alter 18 bis 30 inklusive zwei grenzen gleiche überschrift intervall">
+<h3>Von–bis: Alter 18 bis 30</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Alter</td><td>Alter</td></tr><tr><td>&gt;=18</td><td>&lt;=30</td></tr></table></div></div>
+<p>Gleiche Überschrift zweimal nebeneinander, damit beide Grenzen gleichzeitig gelten.</p>
+</article>
+
+<article class="e" data-k="vorlage bern mindestens 18 oder thun wohnort alter probeprüfung">
+<h3>Bern ab 18 oder Thun</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Wohnort</td><td>Alter</td></tr><tr><td>Bern</td><td>&gt;=18</td></tr><tr><td>Thun</td><td></td></tr></table></div></div>
+<p>Zweite Zeile ohne Alter: Thun in jedem Alter.</p>
+</article>
+
+<article class="e" data-k="vorlage verkaufsliste ort menge bern mindestens 4 stück">
+<h3>Verkauf: Bern und mindestens 4 Stück</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Ort</td><td>Menge</td></tr><tr><td>Bern</td><td>&gt;=4</td></tr></table></div></div>
+<p>UND: Ort Bern und Menge ab 4.</p>
+</article>
+
+<article class="e" data-k="vorlage verkaufsliste thun oder umsatz über 3000 chf">
+<h3>Verkauf: Thun oder Umsatz über 3’000 CHF</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Ort</td><td>Umsatz (CHF)</td></tr><tr><td>Thun</td><td></td></tr><tr><td></td><td>&gt;3000</td></tr></table></div></div>
+<p>ODER: Thun egal mit welchem Umsatz, oder irgendein Ort mit mehr als 3000.</p>
+</article>
+
+<article class="e" data-k="vorlage verkaufsliste ort beginnt mit s menge 3 bis 6 oder bern umsatz über 1500 kombination platzhalter">
+<h3>Verkauf: Ort mit S und Menge 3–6, oder Bern mit Umsatz über 1’500 CHF</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Ort</td><td>Menge</td><td>Menge</td><td>Umsatz (CHF)</td></tr><tr><td>S*</td><td>&gt;=3</td><td>&lt;=6</td><td></td></tr><tr><td>Bern</td><td></td><td></td><td>&gt;1500</td></tr></table></div></div>
+<p>Zeile 1: Ort beginnt mit S und Menge von 3 bis 6. Zeile 2: Bern und Umsatz über 1500.</p>
+</article>
+
+<article class="e" data-k="vorlage verkaufsliste datum datumsbereich zeitraum 15.11.2026 25.11.2026 menge mindestens 4">
+<h3>Verkauf: 15. bis 25.11.2026 und mindestens 4 Stück</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Datum</td><td>Datum</td><td>Menge</td></tr><tr><td>&gt;=15.11.2026</td><td>&lt;=25.11.2026</td><td>&gt;=4</td></tr></table></div></div>
+<p>Die Datumswerte in der Liste müssen echte Excel-Daten sein (rechtsbündig).</p>
+</article>
+</div>
+
+<article class="e" id="lesen" data-k="lesen interpretieren beschreiben musterantwort satz erklären bedeutung kriterien verstehen theorie">
+<h3>Kriterien lesen und in einem Satz beschreiben</h3>
+<p>Jede Zeile ist eine Gruppe mit UND. Zwischen den Zeilen steht ODER. Leere Zellen zählen nicht. Satzvorlage:</p>
+<div class="f"><code>Der Spezialfilter zeigt alle Datensätze, bei denen … und … zutrifft, oder bei denen … und … zutrifft.</code><button class="cp" type="button">Kopieren</button></div>
+<h4>Beispiel 1</h4>
+<div class="scroll"><table class="crit"><tr><td>Sieger</td><td>Tore Sieger</td><td>3. Platz</td><td>Tore 4. Platz</td></tr><tr><td>Brasilien</td><td>&gt;=2</td><td></td><td></td></tr><tr><td></td><td></td><td>Deutschland</td><td>&lt;=1</td></tr></table></div>
+<div class="f"><code>Der Spezialfilter zeigt alle Turniere, bei denen Brasilien Sieger wurde und mindestens zwei Tore erzielte, oder bei denen Deutschland Dritter wurde und höchstens ein Gegentor erhielt.</code><button class="cp" type="button">Kopieren</button></div>
+<p class="mut">«Tore 4. Platz» sind die Gegentore des Dritten im Spiel um Platz 3.</p>
+<h4>Beispiel 2</h4>
+<div class="scroll"><table class="crit"><tr><td>3. Platz</td><td>4. Platz</td><td>Tore 3. Platz</td><td>Tore 4. Platz</td><td>Verlängerung?</td></tr><tr><td>Deutschland</td><td></td><td>&gt;2</td><td></td><td></td></tr><tr><td></td><td>Deutschland</td><td></td><td></td><td></td></tr></table></div>
+<div class="f"><code>Deutschland wurde Dritter und erzielte mehr als zwei Tore, oder Deutschland wurde Vierter.</code><button class="cp" type="button">Kopieren</button></div>
+<p class="note">Die Bedingung &gt;2 steht unter «Tore 3. Platz» und gilt nur für die erste Zeile. Massgebend ist immer die Überschrift, nicht die Position.</p>
+</article>
+
+<article class="e" id="kontrolle" data-k="treffer zählen anzahl kontrolle kontrollieren statusleiste datensätze gefunden zählenwenns zählenwenn anzahl2 überprüfen top 4">
+<h3>Treffer zählen und kontrollieren</h3>
+<ul>
+<li>An gleicher Stelle gefiltert: Die Statusleiste unten links zeigt «X von Y Datensätzen gefunden».</li>
+<li>An eine andere Stelle kopiert: Ergebniszeilen zählen, oder mit Formel (Ausgabe ab T3, Daten ab T4):</li>
+</ul>
+<div class="f"><code>=ANZAHL2(T4:T100)</code><button class="cp" type="button">Kopieren</button></div>
+<p><span class="z">Zusatz</span> Kontrolle mit einer Formel, ganz ohne Filter:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Kontrolle</th><th>Formel</th></tr></thead><tbody>
+<tr><td>UND über zwei Spalten: Bern und ab 18 (Beispieltabelle, ergibt 3)</td><td><div class="f"><code>=ZÄHLENWENNS(C2:C7;"Bern";B2:B7;"&gt;=18")</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Land in den Top 4, Übungsdatei mit Plätzen in C, D, G und H</td><td><div class="f"><code>=ZÄHLENWENN(C5:D28;"Brasilien")+ZÄHLENWENN(G5:H28;"Brasilien")</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div>
+<p class="mut">Ein Land kommt pro Turnier nur einmal vor. Darum ist die Summe gleich der Anzahl Turniere. Spalten an deine Datei anpassen.</p>
+</article>
+
+<article class="e" id="sf-fehler" data-k="fehler probleme alle datensätze nichts gefunden leer falsch überschrift extrahierbereich feldname aktive blatt hilfsspalte fehlt meldung">
+<h3>Häufige Fehler beim Spezialfilter</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Problem</th><th>Ursache</th><th>Lösung</th></tr></thead>
+<tbody>
+<tr><td>Alle Datensätze erscheinen</td><td>Eine leere Kriterienzeile ist mitmarkiert</td><td>Kriterienbereich nur bis zur letzten gefüllten Zeile</td></tr>
+<tr><td>Nichts oder zu wenig erscheint</td><td>Überschrift nicht genau gleich (Leerzeichen, Punkt, Fragezeichen)</td><td>Überschriften aus der Tabelle kopieren statt abtippen</td></tr>
+<tr><td>Hilfsspalte wird ignoriert</td><td>Hilfsspalte liegt nicht im Listenbereich</td><td>Listenbereich bis zur Hilfsspalte erweitern, z. B. A3:O23</td></tr>
+<tr><td>Kriterien rutschen in den Listenbereich</td><td>Kriterien stehen direkt neben der Tabelle</td><td>Listenbereich von Hand korrigieren oder eine leere Spalte Abstand lassen</td></tr>
+<tr><td>Altes und neues Ergebnis gemischt</td><td>Alte Ausgabe nicht gelöscht</td><td>Ausgabe löschen und Filter neu ausführen</td></tr>
+<tr><td>Datum wird nicht gefunden</td><td>Datum steht als Text in der Tabelle</td><td>Echte Datumswerte verwenden; sie stehen rechtsbündig</td></tr>
+<tr><td>Text findet zu viel <span class="z">Zusatz</span></td><td>Text ohne Operator heisst «beginnt mit»</td><td><code>="=Bern"</code> für genau Bern</td></tr>
+<tr><td>Meldung, dass nur ins aktive Blatt kopiert werden kann <span class="z">Zusatz</span></td><td>Das Ziel liegt auf einem anderen Tabellenblatt</td><td>Spezialfilter vom Zielblatt aus starten</td></tr>
+<tr><td>Meldung zu Extrahierbereich oder ungültigem Feldnamen <span class="z">Zusatz</span></td><td>Bei «Kopieren nach» mehrere Zellen angegeben, oder eine Spalte hat keine Überschrift</td><td>Nur eine leere Startzelle angeben; jede Spalte braucht eine Überschrift</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="keine-duplikate" data-k="keine duplikate eindeutig einmal ohne doppelte liste aller länder weltmeister unikate">
+<h3>Jeden Eintrag nur einmal <span class="z">Zusatz</span></h3>
+<p>Im Spezialfilter-Fenster <b>Keine Duplikate</b> anhaken: Gleiche Datensätze erscheinen nur einmal. Beispiel: Listenbereich nur die Spalte «Sieger» mit Überschrift, Kriterienbereich leer lassen, an eine andere Stelle kopieren. Ergebnis: alle Weltmeister ohne Wiederholung.</p>
+</article>
+
+<article class="e" id="aufheben" data-k="filter aufheben zurücksetzen löschen alle zeilen anzeigen wieder sichtbar">
+<h3>Filter aufheben</h3>
+<p>An gleicher Stelle gefiltert: <b>Daten → Löschen</b> (Gruppe Sortieren und Filtern) zeigt wieder alle Zeilen. An eine andere Stelle kopiert: einfach die Zellen der Ausgabe löschen.</p>
+</article>
+</section>
+
+<!-- ============ WM ============ -->
+<section class="sec" id="wm">
+<h2>WM-Aufgaben</h2>
+<p class="sint">Fussball-Weltmeisterschaften mit Hilfsspalten und Spezialfilter. Spaltenbuchstaben und Zeilen immer in deiner Datei prüfen.</p>
+
+<article class="e" id="wm-aufbau" data-k="aufbau spalten zeilen wm datei schuldatei übungsdatei gastgeber sieger platz tore verlängerung elfmeterschiessen spaltenbuchstaben finale kleines finale">
+<h3>Aufbau der Dateien</h3>
+<div class="tbl"><table>
+<thead><tr><th>Spalte</th><th>WM-Datei</th><th>Übungsdatei</th></tr></thead>
+<tbody>
+<tr><td>Überschriften</td><td>Zeile 3</td><td>Zeile 4</td></tr>
+<tr><td>Daten</td><td>Zeilen 4–23 (20 Turniere)</td><td>Zeilen 5–28</td></tr>
+<tr><td>Gastgeber / Sieger</td><td>B / C</td><td>B / C</td></tr>
+<tr><td>2. Platz</td><td>D (prüfen)</td><td>D</td></tr>
+<tr><td>Tore Sieger / Tore 2. Platz</td><td>E / F</td><td>E / F</td></tr>
+<tr><td>3. / 4. Platz</td><td>weiter rechts</td><td>G / H</td></tr>
+<tr><td>Tore 3. / 4. Platz</td><td>weiter rechts</td><td>I / J</td></tr>
+<tr><td>Verlängerung / Elfmeterschiessen</td><td>prüfen</td><td>K / L</td></tr>
+<tr><td>Hilfsspalte</td><td>O</td><td>M</td></tr>
+</tbody></table></div>
+<p>2. Platz = Verlierer des Finals. 4. Platz = Verlierer des Spiels um Platz 3 (kleines Finale). «Tore 2. Platz» sind die Gegentore des Siegers.</p>
+</article>
+
+<article class="e" id="wm-gastgeber" data-k="gastgeber sieger gleich heimsieg wahr falsch vergleich hilfsspalte o3 o4 p3 t3 gastgeber war auch sieger weltmeister im eigenen land">
+<h3>Gastgeber war gleichzeitig Sieger</h3>
+<ol>
+<li>In <b>O3</b> die Überschrift schreiben:<div class="f"><code>Gastgeber = Sieger</code><button class="cp" type="button">Kopieren</button></div></li>
+<li>In <b>O4</b> die Formel eingeben und bis O23 herunterziehen:<div class="f"><code>=B4=C4</code><button class="cp" type="button">Kopieren</button></div>Excel zeigt WAHR, wenn Gastgeber und Sieger gleich sind, sonst FALSCH.</li>
+<li>Kriterienbereich in <b>P3:P4</b>:
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div><div class="scroll"><table class="crit"><tr><td>Gastgeber = Sieger</td></tr><tr><td>WAHR</td></tr></table></div></div></li>
+<li><b>Daten → Erweitert → An eine andere Stelle kopieren</b>, alte Ausgabe vorher löschen:
+<div class="tbl"><table><tbody>
+<tr><td>Listenbereich</td><td><div class="f"><code>$A$3:$O$23</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Kriterienbereich</td><td><div class="f"><code>$P$3:$P$4</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Kopieren nach</td><td><div class="f"><code>$T$3</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div></li>
+</ol>
+<div class="scroll"><table class="crit"><tr><td>B: Gastgeber</td><td>C: Sieger</td><td>O: Gastgeber = Sieger</td></tr><tr><td>Uruguay</td><td>Uruguay</td><td>WAHR</td></tr><tr><td>Frankreich</td><td>Italien</td><td>FALSCH</td></tr></table></div>
+<p class="note"><b>Kontrolle: 6 Treffer.</b> Uruguay (1930), Italien (1934), England (1966), Deutschland (1974), Argentinien (1978), Frankreich (1998).</p>
+<p class="mut">Übungsdatei: Formel <code>=B5=C5</code> in M5.</p>
+</article>
+
+<article class="e" id="wm-differenz" data-k="tordifferenz differenz vorsprung unterschied minus tore mindestens 3 tore differenz e4-f4 genau 1 tor">
+<h3>Tordifferenz mindestens 3</h3>
+<ol>
+<li>In <b>O3</b> die Überschrift (ersetzt die bisherige Hilfsspalte):<div class="f"><code>Tordifferenz</code><button class="cp" type="button">Kopieren</button></div></li>
+<li>In <b>O4</b> die Formel, dann bis O23 herunterziehen:<div class="f"><code>=E4-F4</code><button class="cp" type="button">Kopieren</button></div></li>
+<li>Kriterienbereich:
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div><div class="scroll"><table class="crit"><tr><td>Tordifferenz</td></tr><tr><td>&gt;=3</td></tr></table></div></div></li>
+<li>Listenbereich wieder <code>$A$3:$O$23</code>.</li>
+</ol>
+<p class="note"><b>Kontrolle:</b> 1958, 1970 und 1998, alle mit Differenz 3.</p>
+<h4>Variante: genau 1 Tor Vorsprung, ohne Verlängerung</h4>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div><div class="scroll"><table class="crit"><tr><td>Tordifferenz</td><td>Verlängerung?</td></tr><tr><td>1</td><td>Nein</td></tr></table></div></div>
+<p class="mut">Übungsdatei: <code>=E5-F5</code> in M5. Erscheint #WERT!, hast du Ländernamen statt Tore subtrahiert: Torspalten E und F nehmen.</p>
+</article>
+
+<article class="e" id="wm-zweiter" data-k="gastgeber zweiter finale verloren 2. platz gastgeber wurde zweiter b4=d4 mindestens 2 tore">
+<h3>Gastgeber wurde Zweiter und schoss mindestens 2 Tore</h3>
+<p>Hilfsspalte «Gastgeber = Zweiter»: Gastgeber mit dem 2. Platz vergleichen.</p>
+<div class="f"><code>=B4=D4</code><button class="cp" type="button">Kopieren</button></div>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div><div class="scroll"><table class="crit"><tr><td>Gastgeber = Zweiter</td><td>Tore 2. Platz</td></tr><tr><td>WAHR</td><td>&gt;=2</td></tr></table></div></div>
+<p class="mut">Übungsdatei: <code>=B5=D5</code> in M5. In deiner Datei prüfen, ob D wirklich der 2. Platz ist.</p>
+</article>
+
+<div class="tg">
+<article class="e" data-k="top 4 vier plätze brasilien frankreich unter den besten vier halbfinal sieger 2. platz 3. platz 4. platz diagonal">
+<h3>Land unter den Top 4</h3>
+<div class="rin"><label for="l1">Land</label><input id="l1" data-land value="Brasilien" autocomplete="off" spellcheck="false"></div>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Sieger</td><td>2. Platz</td><td>3. Platz</td><td>4. Platz</td></tr><tr><td class="land">Brasilien</td><td></td><td></td><td></td></tr><tr><td></td><td class="land">Brasilien</td><td></td><td></td></tr><tr><td></td><td></td><td class="land">Brasilien</td><td></td></tr><tr><td></td><td></td><td></td><td class="land">Brasilien</td></tr></table></div></div>
+<p>Vier Zeilen = ODER. Der Autofilter reicht hier nicht, weil Bedingungen in verschiedenen Spalten mit ODER verbunden sind. Danach die Ergebniszeilen zählen.</p>
+</article>
+
+<article class="e" data-k="finale verloren kleines finale niederlande portugal 2. platz 4. platz verlierer">
+<h3>Finale oder kleines Finale verloren</h3>
+<div class="rin"><label for="l2">Land</label><input id="l2" data-land value="Niederlande" autocomplete="off" spellcheck="false"></div>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>2. Platz</td><td>4. Platz</td></tr><tr><td class="land">Niederlande</td><td></td></tr><tr><td></td><td class="land">Niederlande</td></tr></table></div></div>
+<p>2. Platz = Finale verloren, 4. Platz = Spiel um Platz 3 verloren.</p>
+</article>
+
+<article class="e" data-k="gewinner ohne gegentor zu null tore 2. platz 0 tore 4. platz 0 kein gegentor">
+<h3>Gewinner ohne Gegentor</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Tore 2. Platz</td><td>Tore 4. Platz</td></tr><tr><td>0</td><td></td></tr><tr><td></td><td>0</td></tr></table></div></div>
+<p>Bei Tore 2. Platz = 0 den Sieger ablesen, bei Tore 4. Platz = 0 den Dritten. Sind beide 0, zählen beide. Leere Torangaben sind nicht 0. Bei Elfmeterschiessen zählen nur die Tore im Spiel, sofern nichts anderes verlangt ist.</p>
+</article>
+
+<article class="e" data-k="deutschland dritter mehr als 2 tore oder vierter 3. platz 4. platz tore 3. platz kombination">
+<h3>Deutschland Dritter mit mehr als 2 Toren, oder Vierter</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>3. Platz</td><td>4. Platz</td><td>Tore 3. Platz</td></tr><tr><td>Deutschland</td><td></td><td>&gt;2</td></tr><tr><td></td><td>Deutschland</td><td></td></tr></table></div></div>
+<p>&gt;2 gehört nur zur ersten Zeile.</p>
+</article>
+
+<article class="e" data-k="2 bis 4 tore zwischen tore sieger zweiter nicht brasilien ausschluss ungleich zahlenbereich">
+<h3>Sieger mit 2 bis 4 Toren, Zweiter nicht Brasilien</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Tore Sieger</td><td>Tore Sieger</td><td>2. Platz</td></tr><tr><td>&gt;=2</td><td>&lt;=4</td><td>&lt;&gt;Brasilien</td></tr></table></div></div>
+<p>2, 3 oder 4 Tore und Finalgegner nicht Brasilien. Nicht versehentlich &lt;=2 eingeben.</p>
+</article>
+
+<article class="e" data-k="brasilien gewinnt gegen italien sieger 2. platz finale">
+<h3>Brasilien gewinnt gegen Italien</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Sieger</td><td>2. Platz</td></tr><tr><td>Brasilien</td><td>Italien</td></tr></table></div></div>
+<p>Nur UND: geht auch mit dem Autofilter.</p>
+</article>
+
+<article class="e" data-k="brasilien gewinnt nicht gegen italien andere mannschaft ungleich sieger 2. platz">
+<h3>Brasilien gewinnt, aber nicht gegen Italien</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Sieger</td><td>2. Platz</td></tr><tr><td>Brasilien</td><td>&lt;&gt;Italien</td></tr></table></div></div>
+<p>Im Autofilter: 2. Platz → Textfilter → Ist ungleich (je nach Version «Ist nicht gleich») → Italien.</p>
+</article>
+
+<article class="e" data-k="mindestens 4 tore verlängerung ja elfmeterschiessen nein penalty">
+<h3>Mindestens 4 Tore, mit Verlängerung, ohne Elfmeterschiessen</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Tore Sieger</td><td>Verlängerung?</td><td>Elfmeterschiessen?</td></tr><tr><td>&gt;=4</td><td>Ja</td><td>Nein</td></tr></table></div></div>
+<p>Überschriften mit Fragezeichen genau übernehmen.</p>
+</article>
+
+<article class="e" data-k="mindestens 3 tore ohne verlängerung nein">
+<h3>Mindestens 3 Tore, ohne Verlängerung</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Tore Sieger</td><td>Verlängerung?</td></tr><tr><td>&gt;=3</td><td>Nein</td></tr></table></div></div>
+</article>
+
+<article class="e" data-k="kleines finale spiel um platz 3 dritter mindestens 2 tore kein gegentor tore 3. platz tore 4. platz 0">
+<h3>Kleines Finale: Dritter mit mindestens 2 Toren und ohne Gegentor</h3>
+<div class="cw"><div class="bar"><span>Kriterienbereich</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Tore 3. Platz</td><td>Tore 4. Platz</td></tr><tr><td>&gt;=2</td><td>0</td></tr></table></div></div>
+</article>
+</div>
+
+<article class="e" id="methode" data-k="methode wann welche autofilter spezialfilter hilfsspalte entscheiden welchen filter faustregel">
+<h3>Wann welche Methode?</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Aufgabe</th><th>Methode</th><th>Kriterium</th></tr></thead>
+<tbody>
+<tr><td>Brasilien gewinnt gegen Italien</td><td>Autofilter oder Spezialfilter</td><td>Sieger: Brasilien; 2. Platz: Italien</td></tr>
+<tr><td>Brasilien gewinnt nicht gegen Italien</td><td>Autofilter oder Spezialfilter</td><td>Sieger: Brasilien; 2. Platz: &lt;&gt;Italien</td></tr>
+<tr><td>Mind. 4 Tore, Verlängerung, kein Elfmeterschiessen</td><td>Autofilter oder Spezialfilter</td><td>Tore Sieger: &gt;=4; Verlängerung?: Ja; Elfmeterschiessen?: Nein</td></tr>
+<tr><td>Land unter den Top 4</td><td>Spezialfilter</td><td>ODER über vier Spalten, also vier Zeilen</td></tr>
+<tr><td>Zwei Spalten sind gleich</td><td>Hilfsspalte, dann filtern</td><td><code>=B4=C4</code>, nach WAHR filtern</td></tr>
+<tr><td>Unterschied zweier Werte</td><td>Hilfsspalte, dann filtern</td><td><code>=E4-F4</code>, nach der Differenz filtern</td></tr>
+</tbody></table></div>
+<p><b>Faustregel:</b> Nur UND über verschiedene Spalten → Autofilter reicht. ODER über verschiedene Spalten → Spezialfilter. Spalten vergleichen oder etwas berechnen → zuerst eine Hilfsspalte.</p>
+</article>
+</section>
+
+<!-- ============ AUTOFILTER ============ -->
+<section class="sec" id="autofilter">
+<h2>Autofilter und Hilfsspalten</h2>
+<p class="sint">Der normale Filter blendet nicht passende Zeilen nur aus. Die Daten bleiben erhalten.</p>
+
+<article class="e" id="af-schritte" data-k="autofilter normaler filter filterpfeil strg umschalt l zahlenfilter textfilter datumsfilter trichter zurücksetzen benutzerdefinierter filter top 10 durchschnitt">
+<h3>Autofilter Schritt für Schritt</h3>
+<ol>
+<li>Alte Filter zurücksetzen: <b>Daten → Löschen</b>. Alle Zeilen müssen wieder sichtbar sein.</li>
+<li>In die Tabelle klicken → <b>Daten → Filter</b> (<kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>L</kbd>).</li>
+<li>Filterpfeil der Spalte öffnen → Zahlenfilter, Textfilter, Datumsfilter oder Werte anhaken.</li>
+<li>Weitere Spalten filtern: Verschiedene Spalten verknüpft Excel immer mit UND.</li>
+</ol>
+<p>ODER innerhalb einer Spalte: Zahlenfilter → <b>Benutzerdefinierter Filter</b> → zwei Bedingungen mit «Oder» verbinden. Ein Trichter im Spaltenkopf zeigt: Hier ist ein Filter aktiv. Vor jeder neuen Aufgabe alle alten Filter löschen.</p>
+<p><span class="z">Zusatz</span> Der Zahlenfilter bietet auch «Top 10» und «Über dem Durchschnitt».</p>
+</article>
+
+<article class="e" id="af-beispiele" data-k="autofilter beispiele fussball brasilien italien tore verlängerung elfmeterschiessen kleines finale textfilter ist ungleich grösser oder gleich">
+<h3>Autofilter-Beispiele</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Aufgabe</th><th>Filter einstellen</th></tr></thead><tbody>
+<tr><td>Brasilien gewinnt gegen Italien</td><td>Sieger: Brasilien; 2. Platz: Italien</td></tr>
+<tr><td>Brasilien gewinnt gegen ein anderes Land als Italien</td><td>Sieger: Brasilien; 2. Platz: Textfilter → Ist ungleich → Italien</td></tr>
+<tr><td>Mindestens 4 Tore</td><td>Tore Sieger: Zahlenfilter → Grösser oder gleich → 4</td></tr>
+<tr><td>Mindestens 3 Tore, ohne Verlängerung</td><td>Tore Sieger: &gt;=3; Verlängerung?: Nein</td></tr>
+<tr><td>Mindestens 4 Tore, mit Verlängerung, ohne Elfmeterschiessen</td><td>Tore Sieger: &gt;=4; Verlängerung?: Ja; Elfmeterschiessen?: Nein</td></tr>
+<tr><td>Dritter erzielt mindestens 2 Tore und erhält kein Gegentor</td><td>Tore 3. Platz: &gt;=2; Tore 4. Platz: 0</td></tr>
+<tr><td>Tordifferenz mindestens 3</td><td>Hilfsspalte Tordifferenz: Zahlenfilter → Grösser oder gleich → 3</td></tr>
+<tr><td>Gastgeber gewann</td><td>Hilfsspalte Gastgeber = Sieger: nur WAHR anhaken</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="vergleich" data-k="autofilter spezialfilter unterschied vergleich welchen filter brauche ich erweitert">
+<h3>Autofilter oder Spezialfilter?</h3>
+<div class="tbl"><table><thead><tr><th>Autofilter</th><th>Spezialfilter (Erweitert)</th></tr></thead><tbody>
+<tr><td>Filterpfeile direkt in den Spalten</td><td>Eigener Kriterienbereich mit Überschriften</td></tr>
+<tr><td>Verschiedene Spalten sind immer UND</td><td>UND und ODER über mehrere Spalten frei kombinierbar</td></tr>
+<tr><td>Innerhalb einer Spalte auch ODER</td><td>Ergebnis lässt sich an eine andere Stelle kopieren</td></tr>
+<tr><td>Hilfsspalten einfach mitfiltern</td><td>Hilfsspalten müssen im Listenbereich liegen</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="hilfsspalte" data-k="hilfsspalte anlegen neue spalte formel herunterziehen ausfüllkästchen doppelklick berechnen vergleichen">
+<h3>Hilfsspalte anlegen</h3>
+<p>Brauchst du, wenn du zwei Spalten vergleichen oder zuerst einen neuen Wert berechnen musst. Erst berechnen, dann filtern.</p>
+<ol>
+<li>Alte Filter zurücksetzen (Daten → Löschen).</li>
+<li>In der ersten freien Spalte eine Überschrift schreiben.</li>
+<li>Die Formel in der <b>ersten Datenzeile</b> eingeben, also in derselben Zeile wie die Daten.</li>
+<li>Das kleine Quadrat unten rechts an der Zelle nach unten ziehen. <span class="z">Zusatz</span> Doppelklick darauf füllt automatisch bis zum Ende der Tabelle.</li>
+<li>Filter bzw. Listenbereich inklusive Hilfsspalte setzen und filtern.</li>
+</ol>
+<p class="note">Eine Hilfsspalte ist kein Spezialfilter. Sie funktioniert auch mit dem Autofilter.</p>
+</article>
+
+<article class="e" id="hs-fehler" data-k="fehler hilfsspalte #wert! wahr falsch verschoben zeile fehlt blauer rahmen">
+<h3>Typische Fehler bei Hilfsspalten</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Problem</th><th>Lösung</th></tr></thead><tbody>
+<tr><td>#WERT!</td><td>Du hast Text subtrahiert. Torspalten nehmen (E und F), nicht Ländernamen.</td></tr>
+<tr><td>WAHR/FALSCH in der falschen Zeile</td><td>Formel in derselben Zeile wie die Daten beginnen, z. B. =B4=C4 in Zeile 4.</td></tr>
+<tr><td>Eine Zeile fehlt</td><td>Sie ist nur ausgeblendet: Daten → Löschen.</td></tr>
+<tr><td>Blauer Rahmen über vielen Zellen</td><td>Statt einer Zelle wurde ein ganzer Bereich angeklickt. Nur eine Zeile berechnen, dann herunterziehen.</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="teilergebnis" data-k="teilergebnis sichtbare zeilen gefiltert zählen summe mittelwert 103 109 101 statusleiste ausgeblendet">
+<h3>Nur sichtbare Zeilen auswerten</h3>
+<p>Nach dem Autofilter rechnen normale Formeln auch mit ausgeblendeten Zeilen. TEILERGEBNIS rechnet nur mit den sichtbaren. Formel ausserhalb der Liste eingeben.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Aufgabe</th><th>Formel</th></tr></thead><tbody>
+<tr><td>Sichtbare Datensätze zählen</td><td><div class="f"><code>=TEILERGEBNIS(103;A2:A5)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Summe der sichtbaren Werte <span class="z">Zusatz</span></td><td><div class="f"><code>=TEILERGEBNIS(109;E4:E23)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Mittelwert der sichtbaren Werte <span class="z">Zusatz</span></td><td><div class="f"><code>=TEILERGEBNIS(101;E4:E23)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div>
+<p>Die gezählte Spalte muss gefüllt sein. Schnell schauen: Zellen markieren, unten rechts in der Statusleiste stehen Mittelwert, Anzahl und Summe.</p>
+</article>
+</section>
+
+<!-- ============ AUFBEREITEN ============ -->
+<section class="sec" id="aufbereiten">
+<h2>Daten aufbereiten</h2>
+<p class="sint">Rohdaten so vorbereiten, dass sie zuverlässig ausgewertet werden können: richtig importieren, Datentypen prüfen, bereinigen.</p>
+
+<article class="e" id="datentypen" data-k="datentypen datentyp integer ganzzahl dezimalzahl float rationale zahl string text boolean wahrheitswert date time datetime datum uhrzeit pfad bild audio rechtsbündig linksbündig">
+<h3>Datentypen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Datentyp</th><th>Beispiel</th><th>Hinweis</th></tr></thead><tbody>
+<tr><td>Ganzzahl (Integer)</td><td>25</td><td>ohne Nachkommastellen</td></tr>
+<tr><td>Dezimalzahl (Float, rationale Zahl)</td><td>25,75</td><td>mit Nachkommastellen</td></tr>
+<tr><td>Text (String)</td><td>Bern, 00125</td><td>auch IDs und Telefonnummern, damit führende Nullen bleiben</td></tr>
+<tr><td>Wahrheitswert (Boolean)</td><td>WAHR / FALSCH</td><td>Ergebnis von Vergleichen wie =B4=C4</td></tr>
+<tr><td>Datum (Date)</td><td>03.12.2026</td><td>intern eine Zahl, darum kann Excel damit rechnen und filtern</td></tr>
+<tr><td>Uhrzeit (Time)</td><td>08:30</td><td></td></tr>
+<tr><td>Datum mit Uhrzeit (DateTime)</td><td>03.12.2026 08:30</td><td></td></tr>
+<tr><td>Pfad</td><td>C:\Daten\verkauf.csv</td><td>Speicherort einer Datei</td></tr>
+<tr><td>Bild / Audio</td><td>Foto, Aufnahme</td><td>nonverbale Daten</td></tr>
+</tbody></table></div>
+<p class="note"><span class="z">Zusatz</span> Schnelltest: Zahlen und echte Daten stehen in Excel rechtsbündig, Text linksbündig. <code>=ISTZAHL(A2)</code> zeigt WAHR bei echten Zahlen und Datumswerten.</p>
+</article>
+
+<article class="e" id="import" data-k="import importieren csv txt textdatei daten aus text trennzeichen semikolon komma tabstopp utf-8 umlaute laden transformieren dateiursprung">
+<h3>TXT- oder CSV-Datei importieren</h3>
+<div class="io">
+<div><span class="mut">Textdatei</span><pre>Name;Alter;Ort
+Max;25;Bern
+Anna;17;Thun</pre></div>
+<div><span class="mut">Nach dem Import</span><div class="scroll"><table class="crit"><tr><td>Name</td><td>Alter</td><td>Ort</td></tr><tr><td>Max</td><td>25</td><td>Bern</td></tr><tr><td>Anna</td><td>17</td><td>Thun</td></tr></table></div></div>
+</div>
+<ol>
+<li><b>Daten → Aus Text/CSV</b>, Datei auswählen → Importieren.</li>
+<li>Trennzeichen einstellen: Semikolon, Komma oder Tabstopp.</li>
+<li>Vorschau und Datentypen prüfen. Falsche Umlaute? Dateiursprung <b>65001: Unicode (UTF-8)</b> wählen.</li>
+<li><b>Daten transformieren</b>, wenn Datentypen korrigiert werden müssen, sonst <b>Laden</b>.</li>
+<li>Kontrollieren: Stehen alle Werte in den richtigen Spalten? Sind Zahlen echte Zahlen?</li>
+</ol>
+<div class="tbl"><table class="stack"><thead><tr><th>Wenn …</th><th>dann …</th></tr></thead><tbody>
+<tr><td>alles in einer Spalte steht</td><td>Daten → Text in Spalten</td></tr>
+<tr><td>Umlaute als Ã¼ oder ? erscheinen</td><td>Dateiursprung UTF-8 wählen</td></tr>
+<tr><td>führende Nullen fehlen (125 statt 00125)</td><td>Spalte als Text importieren</td></tr>
+<tr><td>Zahlen linksbündig stehen</td><td>Sie sind Text: Warnsymbol → In eine Zahl umwandeln</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="textinspalten" data-k="text in spalten aufteilen getrennt trennzeichen eine spalte alles in einer spalte">
+<h3>Text in Spalten</h3>
+<ol>
+<li>Spalte markieren. Rechts genügend leere Spalten lassen.</li>
+<li><b>Daten → Text in Spalten → Getrennt → Weiter</b>.</li>
+<li>Trennzeichen wählen (z. B. Semikolon oder Komma) → Weiter.</li>
+<li>Für IDs mit führenden Nullen als Datenformat <b>Text</b> wählen → Fertig stellen.</li>
+</ol>
+</article>
+
+<article class="e" id="word" data-k="word tabelle excel csv umwandeln speichern unter csv utf-8 xlsx formatierung">
+<h3>Word-Tabelle nach Excel oder CSV</h3>
+<p>Tabelle in Word markieren → <kbd>Strg</kbd>+<kbd>C</kbd> → in Excel Zelle A1 → <kbd>Strg</kbd>+<kbd>V</kbd>. Als CSV: <b>Datei → Speichern unter → CSV UTF-8 (durch Trennzeichen getrennt)</b>.</p>
+<p>CSV speichert nur Werte des aktiven Blatts: keine Farben, Formeln, Diagramme oder Excel-Formatierungen. Zum Weiterarbeiten als .xlsx speichern.</p>
+</article>
+
+<article class="e" id="bereinigen" data-k="bereinigen bereinigung säubern leerzeichen zahl als text duplikate doppelt kanton totalzeilen führende nullen chf währung titel überschriften redundanz fehlende angaben glätten">
+<h3>Daten bereinigen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Problem</th><th>Lösung</th></tr></thead><tbody>
+<tr><td>Mehrzeilige oder doppelte Titel</td><td>Eindeutige Spaltenüberschriften in einer Zeile festlegen</td></tr>
+<tr><td>Leerzeichen in Zahlen (13 144)</td><td>Spalte markieren → <kbd>Strg</kbd>+<kbd>H</kbd> → Suchen: ein Leerzeichen, Ersetzen durch: nichts → Alle ersetzen. Zahlentyp prüfen.</td></tr>
+<tr><td>Zahl als Text</td><td>Warnsymbol → In eine Zahl umwandeln, oder <code>=WERT(A2)</code></td></tr>
+<tr><td>Überflüssige Leerzeichen im Text</td><td><code>=GLÄTTEN(A2)</code></td></tr>
+<tr><td>Doppelte Datensätze</td><td>Vorher Kopie erstellen → Daten → Duplikate entfernen → passende Schlüsselspalten wählen → OK</td></tr>
+<tr><td>Kanton fehlt in Folgezeilen</td><td>Wert von oben nach unten ausfüllen, wenn die Zuordnung sicher ist</td></tr>
+<tr><td>Totalzeilen zwischen Einzelwerten</td><td>Zur Kontrolle nutzen, dann entfernen, sonst wird doppelt gezählt</td></tr>
+<tr><td>Ableitbare Messspalten</td><td>Redundanz prüfen, Basisspalten behalten</td></tr>
+<tr><td>Fehlende Angaben</td><td>Originalquelle prüfen und ergänzen, nicht raten</td></tr>
+<tr><td>IDs mit führenden Nullen</td><td>Als Text importieren (00125)</td></tr>
+<tr><td>Beträge als CHF anzeigen</td><td>Markieren → <kbd>Strg</kbd>+<kbd>1</kbd> → Währung → CHF, 2 Dezimalstellen</td></tr>
+</tbody></table></div>
+<p>Grundsatz: eine Eigenschaft pro Spalte, ein Datensatz pro Zeile. Am Schluss Zeilenanzahl, Summen und Datentypen kontrollieren.</p>
+</article>
+
+<article class="e" id="leerzellen" data-k="leerzellen leere zellen auffüllen nach unten ausfüllen kanton gehe zu f5 inhalte strg enter werte einfügen lücken">
+<h3>Leere Zellen von oben auffüllen <span class="z">Zusatz</span></h3>
+<ol>
+<li>Spalte mit den Lücken markieren (z. B. Kanton).</li>
+<li><kbd>F5</kbd> → <b>Inhalte…</b> → <b>Leerzellen</b> → OK. Jetzt sind nur die leeren Zellen markiert.</li>
+<li><kbd>=</kbd> tippen, dann <kbd>↑</kbd> für die Zelle darüber → <kbd>Strg</kbd>+<kbd>Enter</kbd>.</li>
+<li>Spalte kopieren → Rechtsklick → Einfügeoptionen: <b>Werte</b>, damit keine Formeln bleiben.</li>
+</ol>
+</article>
+
+<article class="e" id="zahltext" data-k="zahl aus text umwandeln wechseln leerzeichen apostroph tausendertrennzeichen zeichen 160 geschütztes leerzeichen wert">
+<h3>Zahlen mit Leerzeichen oder Apostroph umwandeln <span class="z">Zusatz</span></h3>
+<p>Wirkt <kbd>Strg</kbd>+<kbd>H</kbd> nicht, ist es oft ein geschütztes Leerzeichen. Diese Formeln entfernen die Trennzeichen und machen eine echte Zahl daraus:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Vorher → nachher</th><th>Formel</th></tr></thead><tbody>
+<tr><td>13 144 → 13144</td><td><div class="f"><code>=WERT(WECHSELN(WECHSELN(A2;" ";"");ZEICHEN(160);""))</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>3’000 → 3000</td><td><div class="f"><code>=WERT(WECHSELN(WECHSELN(A2;"'";"");"’";""))</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="form" data-k="lange form breite form pivot tabelle datenform struktur merkmalskombination messspalten bevölkerung kanton">
+<h3>Lange und breite Form</h3>
+<p>Beispiel: Bevölkerungsdaten nach Kanton, Alter, Geschlecht und Staatsangehörigkeit.</p>
+<div class="io">
+<div><span class="mut">Breite Form: mehrere Messspalten</span><div class="scroll"><table class="crit"><tr><td>Kanton</td><td>Männer</td><td>Frauen</td></tr><tr><td>BE</td><td>520</td><td>540</td></tr><tr><td>ZH</td><td>790</td><td>810</td></tr></table></div></div>
+<div><span class="mut">Lange Form: eine Zeile pro Merkmalskombination</span><div class="scroll"><table class="crit"><tr><td>Kanton</td><td>Geschlecht</td><td>Anzahl</td></tr><tr><td>BE</td><td>Mann</td><td>520</td></tr><tr><td>BE</td><td>Frau</td><td>540</td></tr><tr><td>ZH</td><td>Mann</td><td>790</td></tr><tr><td>ZH</td><td>Frau</td><td>810</td></tr></table></div></div>
+</div>
+<p>Die lange Form eignet sich gut für Filter und PivotTables. <span class="mut">Beispielwerte in Tausend.</span></p>
+</article>
+
+<article class="e" id="pivot" data-k="pivot pivottable pivot-tabelle zusammenfassen gruppieren summe pro kanton">
+<h3>PivotTable in vier Schritten <span class="z">Zusatz</span></h3>
+<ol>
+<li>In die Tabelle (lange Form) klicken → <b>Einfügen → PivotTable</b> → OK.</li>
+<li>Kategorie, z. B. Kanton, in <b>Zeilen</b> ziehen.</li>
+<li>Zahlenfeld, z. B. Anzahl, in <b>Werte</b> ziehen: Excel bildet die Summe.</li>
+<li>Weitere Merkmale, z. B. Geschlecht, in <b>Spalten</b> oder <b>Filter</b> ziehen.</li>
+</ol>
+</article>
+</section>
+
+<!-- ============ GRUNDLAGEN ============ -->
+<section class="sec" id="grundlagen">
+<h2>Daten und Datenqualität</h2>
+<p class="sint">Grundbegriffe, Datenqualität und Mengenlehre. Bei Theoriefragen immer Fachbegriff, Beispiel und Begründung nennen.</p>
+
+<article class="e" id="dikw" data-k="zeichen daten information wissen syntax semantik pragmatik vernetzung kontext unterschied informationsverarbeitung erfahrung">
+<h3>Zeichen, Daten, Information, Wissen</h3>
+<ol class="lad">
+<li><b>Zeichen</b><code>2, 5, °, C</code><span>einzelne Buchstaben, Zahlen, Symbole</span></li>
+<li><b>Daten</b><code>25 °C</code><span>Syntax: Zeichen richtig angeordnet, noch ohne Kontext</span></li>
+<li><b>Information</b><code>Aussentemperatur: 25 °C</code><span>Semantik: Daten mit Bedeutung im Zusammenhang</span></li>
+<li><b>Wissen</b><code>Bei 25 °C brauche ich keine Winterjacke.</code><span>Pragmatik: mit Erfahrung vernetzt</span></li>
+</ol>
+<p>Zweites Beispiel: 4,8 °C → heute um 7 Uhr in Bern 4,8 °C → warme Jacke anziehen.</p>
+<p><b>Informationsverarbeitung:</b> Informationen werden als Daten gespeichert, verarbeitet und übertragen. Durch Interpretation der verarbeiteten Daten entstehen neue Informationen.</p>
+<div class="f"><code>Daten sind Zeichen in einer erkennbaren Form ohne Kontext. Eine Information sind Daten mit Bedeutung in einem Zusammenhang. Wissen entsteht, wenn Informationen mit Erfahrungen verknüpft werden.</code><button class="cp" type="button">Kopieren</button></div>
+</article>
+
+<article class="e" id="datenarten" data-k="datenarten numerisch verbal nonverbal analog digital messwerte texte sprache fotos musik videos">
+<h3>Datenarten</h3>
+<div class="tbl"><table><thead><tr><th>Art</th><th>Beispiele</th></tr></thead><tbody>
+<tr><td>Numerisch</td><td>Messwerte, Zahlen, Klassifikationen</td></tr>
+<tr><td>Verbal</td><td>Geschriebene Texte, gesprochene Sprache</td></tr>
+<tr><td>Nonverbal</td><td>Fotos, Musik, Videos</td></tr>
+</tbody></table></div>
+<p>Daten können analog (Papier) oder digital vorliegen.</p>
+</article>
+
+<article class="e" id="strukturen" data-k="datenstruktur datenstrukturen strukturiert semistrukturiert teilstrukturiert unstrukturiert datenbank csv json xml html fliesstext foto audio video adresse">
+<h3>Datenstrukturen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Form</th><th>Eigenschaften</th><th>Beispiele</th></tr></thead><tbody>
+<tr><td>Strukturiert</td><td>Fester Aufbau, sehr gut maschinell auswertbar</td><td>Relationale Datenbank, sauber strukturierte Tabelle</td></tr>
+<tr><td>Semistrukturiert (teilstrukturiert)</td><td>Erkennbare Struktur, oft Import oder Bereinigung nötig</td><td>CSV, JSON, XML, HTML</td></tr>
+<tr><td>Unstrukturiert</td><td>Kein festes Schema, Auswertung aufwendiger</td><td>Fliesstext, Foto, Audio, Video</td></tr>
+</tbody></table></div>
+<p>Eine Datenstruktur fasst zusammengehörende Werte zusammen, z. B. Adresse = Strasse + Nr. + PLZ + Ort. Immer den Inhalt prüfen, nicht nur die Dateiendung.</p>
+</article>
+
+<article class="e" id="dateitypen" data-k="dateitypen dateiendung endung auswertbarkeit auswertbar db xlsx xls ods csv tsv json xml html txt docx pptx png mp3 mp4 exe">
+<h3>Dateitypen und Auswertbarkeit</h3>
+<div class="tbl"><table><thead><tr><th>Dateityp</th><th>Endung</th><th>Auswertbarkeit</th></tr></thead><tbody>
+<tr><td>Datenbank</td><td>.db</td><td>sehr gut</td></tr>
+<tr><td>Tabellen</td><td>.xlsx, .xls, .ods</td><td>gut bis sehr gut</td></tr>
+<tr><td>CSV / TSV</td><td>.csv, .tsv</td><td>gut bis sehr gut</td></tr>
+<tr><td>JSON / XML / HTML</td><td>.json, .xml, .html</td><td>gut bis mittel, je nach Struktur</td></tr>
+<tr><td>Text, Word, Präsentation</td><td>.txt, .docx, .pptx</td><td>abhängig vom Aufbau</td></tr>
+<tr><td>Grafik, Audio, Video</td><td>.png, .mp3, .mp4</td><td>schwieriger</td></tr>
+<tr><td>Programm</td><td>.exe</td><td>nicht direkt als Datenbestand auswertbar</td></tr>
+</tbody></table></div>
+<p>Die Endung ist nur ein Hinweis: Auch eine .txt-Datei kann sauber getrennte Tabellenwerte enthalten.</p>
+</article>
+
+<article class="e" id="qualitaet" data-k="datenqualität qualität qualitätskriterien vollständigkeit herkunft aktualität redundanz konsistenz nachvollziehbarkeit primär sekundär quelle primärquelle sekundärquelle">
+<h3>Datenqualität beurteilen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Kriterium</th><th>Prüffrage</th><th>Beispiel für ein Problem</th></tr></thead><tbody>
+<tr><td>Vollständigkeit</td><td>Fehlen Angaben?</td><td>Wohnort fehlt</td></tr>
+<tr><td>Herkunft</td><td>Woher kommen die Daten? Primärquelle = selbst erhoben, Sekundärquelle = übernommen</td><td>Quelle unbekannt</td></tr>
+<tr><td>Aktualität</td><td>Sind die Daten noch aktuell?</td><td>Veraltete Adresse oder Statistik</td></tr>
+<tr><td>Redundanz</td><td>Sind Angaben unnötig mehrfach vorhanden?</td><td>Kunde doppelt erfasst</td></tr>
+<tr><td>Konsistenz</td><td>Widerspruchsfrei und einheitlich (Einheiten, Formate)?</td><td>Zwei verschiedene Geburtsdaten</td></tr>
+<tr><td>Nachvollziehbarkeit</td><td>Ist die Einschätzung begründet?</td><td>Fehler ohne Begründung behauptet</td></tr>
+</tbody></table></div>
+<p><b>So antwortest du:</b> Fachbegriff nennen, konkretes Problem zeigen, Einschätzung begründen. Sind Herkunft oder Aktualität nicht bekannt: nicht raten, sondern genau das schreiben.</p>
+<div class="f"><code>Kriterium Redundanz: Der Kunde Meier ist zweimal erfasst. Dadurch werden Anzahl und Summen zu gross.</code><button class="cp" type="button">Kopieren</button></div>
+</article>
+
+<article class="e" id="mengen" data-k="mengenlehre menge mengen schnittmenge vereinigungsmenge differenzmenge komplementmenge komplement teilmenge und oder venn grundmenge">
+<h3>Mengenlehre</h3>
+<div class="venn">
+<figure><svg viewBox="0 0 160 100" role="img" aria-label="Schnittmenge"><defs><clipPath id="v1"><circle cx="64" cy="52" r="30"/></clipPath></defs><rect class="vu" x="3" y="3" width="154" height="94" rx="8"/><circle class="vf" cx="96" cy="52" r="30" clip-path="url(#v1)"/><circle class="vo" cx="64" cy="52" r="30"/><circle class="vo" cx="96" cy="52" r="30"/><text class="vt" x="20" y="30">A</text><text class="vt" x="131" y="30">B</text></svg><figcaption>A ∩ B, UND</figcaption></figure>
+<figure><svg viewBox="0 0 160 100" role="img" aria-label="Vereinigungsmenge"><rect class="vu" x="3" y="3" width="154" height="94" rx="8"/><circle class="vf" cx="64" cy="52" r="30"/><circle class="vf" cx="96" cy="52" r="30"/><circle class="vo" cx="64" cy="52" r="30"/><circle class="vo" cx="96" cy="52" r="30"/><text class="vt" x="20" y="30">A</text><text class="vt" x="131" y="30">B</text></svg><figcaption>A ∪ B, ODER</figcaption></figure>
+<figure><svg viewBox="0 0 160 100" role="img" aria-label="Differenzmenge"><defs><mask id="v3"><rect width="160" height="100" fill="#fff"/><circle cx="96" cy="52" r="30" fill="#000"/></mask></defs><rect class="vu" x="3" y="3" width="154" height="94" rx="8"/><circle class="vf" cx="64" cy="52" r="30" mask="url(#v3)"/><circle class="vo" cx="64" cy="52" r="30"/><circle class="vo" cx="96" cy="52" r="30"/><text class="vt" x="20" y="30">A</text><text class="vt" x="131" y="30">B</text></svg><figcaption>A \ B, A ohne B</figcaption></figure>
+<figure><svg viewBox="0 0 160 100" role="img" aria-label="Komplementmenge"><defs><mask id="v4"><rect width="160" height="100" fill="#fff"/><circle cx="64" cy="52" r="30" fill="#000"/></mask></defs><rect class="vf" x="3" y="3" width="154" height="94" rx="8" mask="url(#v4)"/><rect class="vu" x="3" y="3" width="154" height="94" rx="8"/><circle class="vo" cx="64" cy="52" r="30"/><text class="vt" x="58" y="57">A</text><text class="vt" x="136" y="86">G</text></svg><figcaption>Aᶜ, nicht in A</figcaption></figure>
+<figure><svg viewBox="0 0 160 100" role="img" aria-label="Teilmenge"><rect class="vu" x="3" y="3" width="154" height="94" rx="8"/><circle class="vo" cx="84" cy="52" r="38"/><circle class="vf" cx="72" cy="56" r="18"/><circle class="vo" cx="72" cy="56" r="18"/><text class="vt" x="67" y="61">A</text><text class="vt" x="116" y="26">B</text></svg><figcaption>A ⊆ B, Teilmenge</figcaption></figure>
+</div>
+<div class="tbl"><table class="stack"><thead><tr><th>Begriff</th><th>Bedeutung</th><th>A = {1,2,3,4}, B = {3,4,5,6}</th><th>A = {1,2,3}, B = {2,3,4}, G = {1,2,3,4,5}</th></tr></thead><tbody>
+<tr><td>Schnittmenge A ∩ B</td><td>UND: in beiden Mengen</td><td>{3, 4}</td><td>{2, 3}</td></tr>
+<tr><td>Vereinigungsmenge A ∪ B</td><td>ODER: in mindestens einer</td><td>{1, 2, 3, 4, 5, 6}</td><td>{1, 2, 3, 4}</td></tr>
+<tr><td>Differenzmenge A \ B</td><td>in A, aber nicht in B</td><td>{1, 2}</td><td>{1}</td></tr>
+<tr><td>Komplementmenge Aᶜ</td><td>nicht in A, innerhalb der Grundmenge</td><td>alles der Grundmenge ausser 1, 2, 3, 4</td><td>{4, 5}</td></tr>
+<tr><td>Teilmenge A ⊆ B</td><td>alle Elemente von A sind auch in B</td><td>{3, 4} ist Teilmenge von B</td><td>{2, 3} ist Teilmenge von A</td></tr>
+</tbody></table></div>
+<p><b>Verbindung zum Filter:</b> Schnittmenge = UND (nebeneinander), Vereinigung = ODER (untereinander), Differenz und Komplement = <code>&lt;&gt;</code> (nicht). Jedes Filterergebnis ist eine Teilmenge der ganzen Liste.</p>
+</article>
+</section>
+
+<!-- ============ STATISTIK ============ -->
+<section class="sec" id="statistik">
+<h2>Skalen und Statistik</h2>
+<p class="sint">Welche Skala ein Merkmal hat, entscheidet, welche Kenngrössen und Diagramme sinnvoll sind.</p>
+
+<article class="e" id="skalen" data-k="skalenniveau skalenniveaus skalen skala nominal ordinal intervall verhältnis verhältnisskala ratio metrisch kardinal nullpunkt reihenfolge abstände">
+<h3>Die vier Skalenniveaus</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Skala</th><th>Eigenschaften</th><th>Beispiele</th></tr></thead><tbody>
+<tr><td>Nominal</td><td>Kategorien, keine natürliche Reihenfolge</td><td>Automarken, Gemüse, Wohnorte, Mannschaften</td></tr>
+<tr><td>Ordinal</td><td>Reihenfolge, Abstände nicht zwingend gleich</td><td>Schulnoten, Ranglisten, Platzierung, gut/mittel/schlecht, Effizienz A–G</td></tr>
+<tr><td>Intervall</td><td>Reihenfolge, gleiche Abstände, kein natürlicher Nullpunkt</td><td>Temperatur in °C, Kalenderjahre</td></tr>
+<tr><td>Verhältnis</td><td>Reihenfolge, gleiche Abstände, natürlicher Nullpunkt</td><td>Gewicht, Alter, Umsatz, Tore, Kelvin</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="mx"><thead><tr><th>Eigenschaft</th><th>Nominal</th><th>Ordinal</th><th>Intervall</th><th>Verhältnis</th></tr></thead><tbody>
+<tr><td>Unterscheidbar</td><td>Ja</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+<tr><td>Reihenfolge</td><td>–</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+<tr><td>Gleiche Abstände</td><td>–</td><td>–</td><td>Ja</td><td>Ja</td></tr>
+<tr><td>Natürlicher Nullpunkt</td><td>–</td><td>–</td><td>–</td><td>Ja</td></tr>
+</tbody></table></div>
+<p>Intervall- und Verhältnisskala heissen zusammen <b>metrische</b> Skalen. 20 °C ist nicht doppelt so warm wie 10 °C, aber 20 kg ist doppelt so viel wie 10 kg. Monate gelten hier als ordinal; je nach Fragestellung kann die Einordnung variieren.</p>
+</article>
+
+<article class="e" id="skala-check" data-k="skala bestimmen zuordnen einordnen drei fragen noir postleitzahl trikotnummer kleidergrösse jahreszahl zuschauer preis dauer">
+<h3>Skala bestimmen in drei Fragen <span class="z">Zusatz</span></h3>
+<ol>
+<li>Kann man die Werte sinnvoll ordnen? Nein → <b>nominal</b>.</li>
+<li>Sind die Abstände gleich gross und messbar? Nein → <b>ordinal</b>.</li>
+<li>Gibt es einen echten Nullpunkt, sodass «doppelt so viel» Sinn ergibt? Nein → <b>Intervall</b>, ja → <b>Verhältnis</b>.</li>
+</ol>
+<div class="tbl"><table class="stack"><thead><tr><th>Merkmal</th><th>Skala</th><th>Warum</th></tr></thead><tbody>
+<tr><td>Postleitzahl, Trikotnummer</td><td>Nominal</td><td>Die Zahlen sind nur Namen, Rechnen ist sinnlos</td></tr>
+<tr><td>Kleidergrösse S/M/L, Platzierung</td><td>Ordinal</td><td>Reihenfolge ja, Abstände unklar</td></tr>
+<tr><td>Jahreszahl, Temperatur in °C</td><td>Intervall</td><td>Der Nullpunkt ist willkürlich gesetzt</td></tr>
+<tr><td>Zuschauerzahl, Dauer, Preis</td><td>Verhältnis</td><td>0 heisst wirklich «nichts»</td></tr>
+</tbody></table></div>
+<p>Reihenfolge merken mit <b>NOIR</b>: Nominal, Ordinal, Intervall, Ratio (= Verhältnis).</p>
+</article>
+
+<article class="e" id="kennzahlen" data-k="statistische kenngrössen kennzahlen kennwerte minimum maximum modus median mittelwert durchschnitt spannweite summe anzahl anzahl2 min max modus.einf formel zentralwert häufigster wert">
+<h3>Kenngrössen mit Excel-Formeln</h3>
+<div class="rin"><label for="rng">Dein Zahlenbereich</label><input id="rng" value="A2:A10" autocomplete="off" spellcheck="false"><span class="mut">Die Formeln passen sich an.</span></div>
+<div class="tbl"><table class="stack"><thead><tr><th>Kenngrösse</th><th>Formel</th><th>Bedeutung</th><th>Ab Skala</th></tr></thead><tbody>
+<tr><td>Minimum</td><td><div class="f"><code>=MIN(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>kleinster Wert</td><td>Ordinal</td></tr>
+<tr><td>Maximum</td><td><div class="f"><code>=MAX(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>grösster Wert</td><td>Ordinal</td></tr>
+<tr><td>Modus</td><td><div class="f"><code>=MODUS.EINF(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>häufigster Wert</td><td>Nominal</td></tr>
+<tr><td>Median</td><td><div class="f"><code>=MEDIAN(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>mittlerer Wert der sortierten Liste</td><td>Ordinal</td></tr>
+<tr><td>Mittelwert</td><td><div class="f"><code>=MITTELWERT(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>Summe geteilt durch Anzahl</td><td>Intervall</td></tr>
+<tr><td>Spannweite</td><td><div class="f"><code>=MAX(<span class="rv">A2:A10</span>)-MIN(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>Maximum minus Minimum</td><td>Intervall</td></tr>
+<tr><td>Summe</td><td><div class="f"><code>=SUMME(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>alle Werte addiert</td><td>metrisch</td></tr>
+<tr><td>Anzahl</td><td><div class="f"><code>=ANZAHL(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>Anzahl der Zahlen</td><td>Nominal</td></tr>
+<tr><td>Anzahl nicht leer</td><td><div class="f"><code>=ANZAHL2(<span class="rv">A2:A10</span>)</code><button class="cp" type="button">Kopieren</button></div></td><td>gefüllte Zellen, auch Text</td><td>Nominal</td></tr>
+</tbody></table></div>
+<p>ANZAHL zählt nur Zahlen, ANZAHL2 alle nicht leeren Zellen. MODUS.EINF funktioniert nur mit Zahlen; Textkategorien zählst du mit ZÄHLENWENN. Formeln immer ausserhalb des Zahlenbereichs eingeben, sonst entsteht ein Zirkelbezug.</p>
+</article>
+
+<article class="e" id="rechenbeispiel" data-k="rechenbeispiel beispiel berechnen 2 4 4 6 9 median gerade anzahl mittelwert modus spannweite von hand">
+<h3>Rechenbeispiel: 2, 4, 4, 6, 9</h3>
+<div class="tbl"><table><tbody>
+<tr><td>Minimum</td><td>2</td></tr>
+<tr><td>Maximum</td><td>9</td></tr>
+<tr><td>Modus</td><td>4, kommt zweimal vor</td></tr>
+<tr><td>Median</td><td>4, die mittlere von fünf sortierten Zahlen</td></tr>
+<tr><td>Mittelwert</td><td>(2 + 4 + 4 + 6 + 9) / 5 = 25 / 5 = 5</td></tr>
+<tr><td>Spannweite</td><td>9 − 2 = 7</td></tr>
+<tr><td>Summe</td><td>25</td></tr>
+</tbody></table></div>
+<p>Gerade Anzahl Werte: Median = Durchschnitt der beiden mittleren. Bei 2, 4, 6, 8 also (4 + 6) / 2 = 5. Bei rein ordinalen Kategorien keine Zahlenabstände unterstellen.</p>
+</article>
+
+<article class="e" id="rechner" data-k="rechner schnellrechner berechnen kontrolle zahlen einfügen statistik prüfen nachrechnen">
+<h3>Schnellrechner zur Kontrolle <span class="z">Zusatz</span></h3>
+<p>Zahlen eintippen oder eine Spalte aus Excel einfügen. Trennen mit Leerzeichen, Semikolon oder neuer Zeile.</p>
+<div class="calc">
+<textarea id="nums" spellcheck="false" aria-label="Zahlen für den Schnellrechner">2, 4, 4, 6, 9</textarea>
+<div id="nout" aria-live="polite"></div>
+</div>
+</article>
+</section>
+
+<!-- ============ DIAGRAMME ============ -->
+<section class="sec" id="diagramme">
+<h2>Diagramme</h2>
+<p class="sint">Passenden Diagrammtyp wählen, die richtigen Daten markieren und die Darstellung kontrollieren.</p>
+
+<article class="e" id="diagrammtypen" data-k="diagrammtyp diagrammtypen welches diagramm säulen balken linien kreis punkt xy blasen histogramm netz wofür geeignet">
+<h3>Welches Diagramm passt?</h3>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>Diagramm</th><th>Wofür</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><g fill="currentColor"><rect x="4" y="14" width="7" height="14"/><rect x="14" y="5" width="7" height="23"/><rect x="24" y="10" width="7" height="18"/><rect x="34" y="18" width="7" height="10"/></g></svg></td><td>Säulen</td><td>Kategorien vergleichen</td><td>Umsatz pro Ort</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="30" height="6"/><rect x="3" y="12" width="40" height="6"/><rect x="3" y="21" width="21" height="6"/></g></svg></td><td>Balken</td><td>Kategorien mit langen Namen</td><td>Umsatz pro Unternehmen</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><polyline points="3,24 12,16 20,19 29,8 41,5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></td><td>Linien</td><td>Entwicklung über die Zeit</td><td>Umsatz pro Monat</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><circle cx="22" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 15V3A12 12 0 0 1 33.3 19.1Z" fill="currentColor"/></svg></td><td>Kreis</td><td>Anteile eines Ganzen (100 %)</td><td>Marktanteile</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="24" r="2.6"/><circle cx="12" cy="19" r="2.6"/><circle cx="18" cy="21" r="2.6"/><circle cx="24" cy="13" r="2.6"/><circle cx="31" cy="11" r="2.6"/><circle cx="38" cy="5" r="2.6"/></g></svg></td><td>Punkt (XY)</td><td>Zusammenhang zweier Zahlenmerkmale</td><td>Lernzeit und Punkte</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><g fill="currentColor" fill-opacity=".75"><circle cx="9" cy="21" r="5"/><circle cx="22" cy="12" r="8"/><circle cx="36" cy="19" r="6"/></g></svg></td><td>Blasen</td><td>Drei Zahlenmerkmale: X, Y und Blasengrösse</td><td>Preis, Menge, Umsatz</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><g fill="currentColor"><rect x="3" y="20" width="7.5" height="8"/><rect x="11" y="10" width="7.5" height="18"/><rect x="19" y="4" width="7.5" height="24"/><rect x="27" y="12" width="7.5" height="16"/><rect x="35" y="21" width="6" height="7"/></g></svg></td><td>Histogramm</td><td>Häufigkeit von Zahlenwerten in Klassen</td><td>Altersverteilung</td></tr>
+<tr><td><svg class="ci" viewBox="0 0 44 30" aria-hidden="true"><polygon points="22,2 34,9 34,22 22,28 10,22 10,9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><polygon points="22,7 30,11 31,20 22,24 14,19 13,12" fill="currentColor" opacity=".8"/></svg></td><td>Netz</td><td>Mehrere Eigenschaften vergleichen</td><td>Produktbewertung</td></tr>
+</tbody></table></div>
+<p><span class="z">Zusatz</span> Nach Skala: nominal → Säulen, Balken, Kreis; ordinal → Säulen in der richtigen Reihenfolge; metrisch → Histogramm, Punkt, Linie über die Zeit.</p>
+</article>
+
+<article class="e" id="diagramm-erstellen" data-k="diagramm erstellen einfügen säulendiagramm liniendiagramm gruppierte säulen titel achsentitel diagrammelement achse formatieren grenzen minimum legende übungsdaten">
+<h3>Säulen- oder Liniendiagramm erstellen</h3>
+<ol>
+<li>Nur die passenden Daten mit Überschriften markieren, ohne Totalzeile (z. B. A1:B4).</li>
+<li><b>Einfügen → Diagramme → Säulen- oder Balkendiagramm → Gruppierte Säulen</b>. Für einen Zeitverlauf das Liniendiagramm wählen.</li>
+<li>Diagramm anklicken → <b>Diagrammentwurf → Diagrammelement hinzufügen</b>: Titel und Achsentitel, z. B. «Umsatz pro Monat», «Monat», «Umsatz in CHF».</li>
+<li>Rechtsklick auf die Werteachse → <b>Achse formatieren → Grenzen → Minimum</b>: bei Säulen normalerweise 0. Legende bei Bedarf ergänzen.</li>
+</ol>
+<div class="cw"><div class="bar"><span>Übungsdaten zum Einfügen in A1</span><button class="cp" type="button">Zellen kopieren</button></div>
+<div class="scroll"><table class="crit"><tr><td>Monat</td><td>Umsatz</td></tr><tr><td>Januar</td><td>1200</td></tr><tr><td>Februar</td><td>1800</td></tr><tr><td>März</td><td>1500</td></tr></table></div></div>
+</article>
+
+<article class="e" id="punkt-blase" data-k="punktdiagramm blasendiagramm xy blase blasengrösse datenreihe bearbeiten daten auswählen x-werte y-werte schüsse tore zuschauer">
+<h3>Punkt- und Blasendiagramm</h3>
+<ol>
+<li>Zwei Zahlenspalten für X und Y vorbereiten, beim Blasendiagramm eine dritte für die Blasengrösse.</li>
+<li>Daten markieren → <b>Einfügen → Punkt (X Y) oder Blasendiagramm</b>.</li>
+<li>Falsch zugeordnet? <b>Diagrammentwurf → Daten auswählen → Datenreihe bearbeiten</b> → X-Werte, Y-Werte und Blasengrösse zuweisen.</li>
+</ol>
+<p>Fussball-Beispiel (Blatt Diagrammdaten): X = Schüsse, Y = Tore, Grösse = Zuschauerzahl.</p>
+</article>
+
+<article class="e" id="diagramm-check" data-k="vollständiges diagramm checkliste titel achsentitel einheiten skalierung legende quelle zeitraum beschriftung">
+<h3>Checkliste: vollständiges Diagramm</h3>
+<ul>
+<li>Passender Diagrammtyp</li>
+<li>Aussagekräftiger Titel</li>
+<li>Achsenbeschriftungen mit Einheiten, z. B. CHF oder Anzahl</li>
+<li>Sinnvolle Skalierung, Säulen und Balken ab 0</li>
+<li>Legende, wenn es mehrere Datenreihen gibt</li>
+<li>Lesbare Beschriftung</li>
+<li>Quelle und Zeitraum, wenn nötig</li>
+</ul>
+</article>
+
+<article class="e" id="irrefuehrend" data-k="irreführend irreführende darstellung täuschen manipulation achse nullpunkt 0 3d zeitraum einheiten übertrieben skalierung">
+<h3>Irreführende Darstellung erkennen</h3>
+<div class="mis">
+<figure class="mc"><figcaption>Achse ab 0</figcaption><div class="plot"><div style="height:90%"><span>90</span></div><div style="height:100%"><span>100</span></div></div><div class="axl"><span>A</span><span>B</span></div></figure>
+<figure class="mc bad"><figcaption>Achse ab 85</figcaption><div class="plot"><div style="height:33.3%"><span>90</span></div><div style="height:100%"><span>100</span></div></div><div class="axl"><span>A</span><span>B</span></div></figure>
+</div>
+<p>Gleiche Werte, aber rechts wirkt B dreimal so gross wie A. Säulen und Balken darum normalerweise bei 0 beginnen lassen. Weitere Fallen: unnötige 3D-Effekte, unpassende Zeiträume, fehlende Einheiten. Ergebnisse immer auf Relevanz und Datenqualität prüfen.</p>
+</article>
+
+<article class="e" id="diagramm-anpassen" data-k="diagramm anpassen zeile spalte wechseln diagrammtyp ändern datenbeschriftungen prozent histogramm klassen intervalle statistikdiagramm">
+<h3>Diagramm anpassen <span class="z">Zusatz</span></h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Ich will …</th><th>So geht es</th></tr></thead><tbody>
+<tr><td>Kategorien und Reihen vertauschen</td><td>Diagrammentwurf → Zeile/Spalte wechseln</td></tr>
+<tr><td>einen anderen Diagrammtyp</td><td>Rechtsklick ins Diagramm → Diagrammtyp ändern</td></tr>
+<tr><td>Werte oder Prozente anzeigen</td><td>Diagrammelement hinzufügen → Datenbeschriftungen</td></tr>
+<tr><td>ein Histogramm erstellen</td><td>Einfügen → Statistikdiagramm → Histogramm</td></tr>
+<tr><td>die Histogramm-Klassen ändern</td><td>Rechtsklick auf die horizontale Achse → Achse formatieren → Breite oder Anzahl der Klassen (Intervalle)</td></tr>
+</tbody></table></div>
+</article>
+</section>
+
+<!-- ============ FORMELN ============ -->
+<section class="sec" id="formeln">
+<h2>Formeln und Fehlerwerte</h2>
+<p class="sint">Fertige Formeln zum Kopieren. Zellbereiche an deine Tabelle anpassen; Excel auf Deutsch trennt Argumente mit Semikolon.</p>
+
+<article class="e" id="zaehlen-summieren" data-k="zählenwenn zählenwenns summewenn mittelwertwenn summe zählen bedingt summieren bedingung kategorie text zählen">
+<h3>Zählen und summieren mit Bedingung</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Aufgabe</th><th>Formel</th></tr></thead><tbody>
+<tr><td>Alle Werte addieren</td><td><div class="f"><code>=SUMME(G6:G41)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Zählen, wie oft «Bern» vorkommt</td><td><div class="f"><code>=ZÄHLENWENN(C6:C41;"Bern")</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Zählen mit Vergleich, mindestens 18</td><td><div class="f"><code>=ZÄHLENWENN(B2:B7;"&gt;=18")</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Zählen mit zwei Bedingungen (UND) <span class="z">Zusatz</span></td><td><div class="f"><code>=ZÄHLENWENNS(C2:C7;"Bern";B2:B7;"&gt;=18")</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Summe nur für Bern</td><td><div class="f"><code>=SUMMEWENN(C6:C41;"Bern";G6:G41)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Mittelwert nur für Bern <span class="z">Zusatz</span></td><td><div class="f"><code>=MITTELWERTWENN(C6:C41;"Bern";G6:G41)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div>
+<p>Aufbau: ZÄHLENWENN(wo suchen; was suchen). SUMMEWENN(wo suchen; was suchen; was addieren). Bedingungen mit Operator in Anführungszeichen setzen: <code>"&gt;=18"</code>.</p>
+</article>
+
+<article class="e" id="vergleichen" data-k="vergleichen verbinden verketten & wenn gleich ungleich differenz stückpreis anteil prozent bezug absolut dollar f4 hilfsformeln klasse beruf jahrgang">
+<h3>Vergleichen, verbinden, rechnen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Aufgabe</th><th>Formel</th><th>Ergebnis</th></tr></thead><tbody>
+<tr><td>Zwei Zellen vergleichen</td><td><div class="f"><code>=A2=B2</code><button class="cp" type="button">Kopieren</button></div></td><td>WAHR oder FALSCH</td></tr>
+<tr><td>Vergleich als Text</td><td><div class="f"><code>=WENN(A2=B2;"Gleich";"Ungleich")</code><button class="cp" type="button">Kopieren</button></div></td><td>Gleich oder Ungleich</td></tr>
+<tr><td>Differenz</td><td><div class="f"><code>=D2-E2</code><button class="cp" type="button">Kopieren</button></div></td><td>erster minus zweiter Wert</td></tr>
+<tr><td>Inhalte verbinden</td><td><div class="f"><code>=A2&amp;B2</code><button class="cp" type="button">Kopieren</button></div></td><td>z. B. Beruf und Jahrgang</td></tr>
+<tr><td>Verbinden mit Leerzeichen <span class="z">Zusatz</span></td><td><div class="f"><code>=A2&amp;" "&amp;B2</code><button class="cp" type="button">Kopieren</button></div></td><td>z. B. «EDB 2025»</td></tr>
+<tr><td>Klasse gleich Beruf und Jahrgang?</td><td><div class="f"><code>=A2=(B2&amp;C2)</code><button class="cp" type="button">Kopieren</button></div></td><td>WAHR, wenn genau gleich geschrieben; Format muss zu den Originaldaten passen</td></tr>
+<tr><td>Stückpreis</td><td><div class="f"><code>=G6/F6</code><button class="cp" type="button">Kopieren</button></div></td><td>Umsatz geteilt durch Menge, Spalten prüfen</td></tr>
+<tr><td>Anteil am Total <span class="z">Zusatz</span></td><td><div class="f"><code>=B2/SUMME($B$2:$B$5)</code><button class="cp" type="button">Kopieren</button></div></td><td>danach als % formatieren</td></tr>
+</tbody></table></div>
+<p>Formel einmal eingeben, dann nach unten ziehen: Normale Bezüge wandern mit, <code>$B$2</code> bleibt fest. <span class="z">Zusatz</span> Beim Tippen setzt <kbd>F4</kbd> die $-Zeichen.</p>
+</article>
+
+<article class="e" id="formeln-bereinigen" data-k="glätten wert wechseln istzahl leerzeichen entfernen text in zahl umwandeln bereinigen formel">
+<h3>Text und Zahlen bereinigen</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Aufgabe</th><th>Formel</th></tr></thead><tbody>
+<tr><td>Überflüssige Leerzeichen entfernen</td><td><div class="f"><code>=GLÄTTEN(A2)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Zahlentext in eine Zahl umwandeln</td><td><div class="f"><code>=WERT(A2)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Zeichen ersetzen, hier Leerzeichen entfernen <span class="z">Zusatz</span></td><td><div class="f"><code>=WECHSELN(A2;" ";"")</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+<tr><td>Echte Zahl oder echtes Datum? <span class="z">Zusatz</span></td><td><div class="f"><code>=ISTZAHL(A2)</code><button class="cp" type="button">Kopieren</button></div></td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="fehlerwerte" data-k="fehler fehlermeldung fehlerwerte #### #wert! #nv #div/0! #name? #bezug! zirkelbezug formel als text spalte zu schmal">
+<h3>Fehlerwerte und was sie bedeuten</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Anzeige</th><th>Bedeutung</th><th>Lösung</th></tr></thead><tbody>
+<tr><td>####</td><td>Spalte zu schmal</td><td>Doppelklick auf den rechten Rand des Spaltenkopfs</td></tr>
+<tr><td>#WERT!</td><td>Mit Text gerechnet</td><td>Zahlenzellen verwenden, z. B. Tore statt Ländernamen</td></tr>
+<tr><td>#NV</td><td>Kein Wert gefunden; beim Modus: kein Wert kommt mehrfach vor</td><td>Daten prüfen</td></tr>
+<tr><td>#DIV/0! <span class="z">Zusatz</span></td><td>Division durch 0 oder durch eine leere Zelle</td><td>Nenner prüfen</td></tr>
+<tr><td>#NAME? <span class="z">Zusatz</span></td><td>Funktionsname falsch, z. B. AVERAGE statt MITTELWERT</td><td>Deutschen Funktionsnamen verwenden</td></tr>
+<tr><td>#BEZUG! <span class="z">Zusatz</span></td><td>Bezug auf gelöschte Zellen</td><td>Formel neu eingeben</td></tr>
+<tr><td>Zirkelbezug</td><td>Die Formel steht in ihrem eigenen Rechenbereich</td><td>In eine freie Zelle ausserhalb verschieben</td></tr>
+<tr><td>Formel als Text sichtbar <span class="z">Zusatz</span></td><td>Die Zelle war als Text formatiert</td><td>Format «Standard» wählen, Formel neu eingeben</td></tr>
+</tbody></table></div>
+</article>
+</section>
+
+<!-- ============ KÜRZEL ============ -->
+<section class="sec" id="kuerzel">
+<h2>Menüwege und Tastenkürzel</h2>
+<p class="sint">Wo du was in Excel findest. Menünamen können je nach Version leicht abweichen.</p>
+
+<article class="e" id="menues" data-k="menü menüweg menüwege wo finde ich daten einfügen diagrammentwurf erweitert filter löschen duplikate text in spalten aus text csv sortieren pivottable formatieren">
+<h3>Menüwege</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Aufgabe</th><th>Weg</th></tr></thead><tbody>
+<tr><td>Autofilter ein/aus</td><td>Daten → Filter</td></tr>
+<tr><td>Filter löschen</td><td>Daten → Löschen</td></tr>
+<tr><td>Spezialfilter</td><td>Daten → Erweitert</td></tr>
+<tr><td>TXT oder CSV importieren</td><td>Daten → Aus Text/CSV</td></tr>
+<tr><td>Text aufteilen</td><td>Daten → Text in Spalten</td></tr>
+<tr><td>Duplikate entfernen</td><td>Daten → Duplikate entfernen</td></tr>
+<tr><td>Sortieren</td><td>Daten → Sortieren</td></tr>
+<tr><td>Diagramm einfügen</td><td>Einfügen → Diagramme</td></tr>
+<tr><td>Titel, Achsentitel, Legende</td><td>Diagrammentwurf → Diagrammelement hinzufügen</td></tr>
+<tr><td>Achse skalieren</td><td>Rechtsklick auf die Achse → Achse formatieren</td></tr>
+<tr><td>Zahlenformat, CHF, Prozent</td><td><kbd>Strg</kbd>+<kbd>1</kbd> → Zahlen</td></tr>
+<tr><td>PivotTable</td><td>Einfügen → PivotTable</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="tasten" data-k="tastenkürzel shortcut shortcuts tastatur strg umschalt f4 f5 f2 alt enter rückgängig markieren">
+<h3>Tastenkürzel <span class="z">Zusatz</span></h3>
+<div class="tbl"><table><thead><tr><th>Tasten</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>L</kbd></td><td>Filter ein oder aus</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>H</kbd></td><td>Suchen und Ersetzen</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>1</kbd></td><td>Zellen formatieren</td></tr>
+<tr><td><kbd>F4</kbd></td><td>$-Zeichen setzen, während du eine Formel tippst</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Zelle bearbeiten</td></tr>
+<tr><td><kbd>F5</kbd></td><td>Gehe zu, z. B. Leerzellen markieren</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Enter</kbd></td><td>Eingabe in alle markierten Zellen</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Pfeiltaste</kbd></td><td>an den Rand der Daten springen</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Pfeiltaste</kbd></td><td>bis zum Rand der Daten markieren</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Leertaste</kbd></td><td>ganze Spalte markieren</td></tr>
+<tr><td><kbd>Umschalt</kbd>+<kbd>Leertaste</kbd></td><td>ganze Zeile markieren</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Zeilenumbruch in einer Zelle</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Z</kbd> / <kbd>Strg</kbd>+<kbd>Y</kbd></td><td>Rückgängig / Wiederholen</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="e" id="sortieren" data-k="sortieren aufsteigend absteigend ebene mehrere spalten reihenfolge">
+<h3>Sortieren <span class="z">Zusatz</span></h3>
+<p><b>Daten → Sortieren</b> → Spalte und Reihenfolge wählen. Mit <b>Ebene hinzufügen</b> nach mehreren Spalten sortieren, z. B. zuerst Kanton, dann Alter. Vorher in die Tabelle klicken, damit alle Spalten zusammen sortiert werden.</p>
+</article>
+</section>
+
+<!-- ============ PROBE ============ -->
+<section class="sec" id="probe">
+<h2>Probeprüfung</h2>
+<p class="sint">Zuerst selbst beantworten, dann die Lösung aufklappen.</p>
+<div class="tg">
+<article class="e" data-k="frage daten information wissen unterschied"><h3>1. Erkläre den Unterschied zwischen Daten, Information und Wissen.</h3><details><summary>Lösung zeigen</summary><p>Daten: Zeichen in einer Form, ohne Kontext. Information: Daten mit Bedeutung. Wissen: Informationen, verknüpft mit Erfahrungen.</p></details></article>
+<article class="e" data-k="frage datenstrukturen beispiel"><h3>2. Nenne die drei Datenstrukturen mit je einem Beispiel.</h3><details><summary>Lösung zeigen</summary><p>Strukturiert: Datenbank. Semistrukturiert: CSV. Unstrukturiert: Fliesstext.</p></details></article>
+<article class="e" data-k="frage qualitätskriterien wohnort fehlt doppelt"><h3>3. Einem Kunden fehlt der Wohnort, und er ist doppelt vorhanden. Welche Qualitätskriterien sind betroffen?</h3><details><summary>Lösung zeigen</summary><p>Vollständigkeit und Redundanz.</p></details></article>
+<article class="e" data-k="frage import txt csv"><h3>4. Wie importierst du eine TXT- oder CSV-Datei in Excel?</h3><details><summary>Lösung zeigen</summary><p>Daten → Aus Text/CSV → Datei wählen → Trennzeichen und Datentypen prüfen → Laden.</p></details></article>
+<article class="e" data-k="frage totalzeilen summieren"><h3>5. Warum sollten Totalzeilen nicht zusammen mit Einzelwerten summiert werden?</h3><details><summary>Lösung zeigen</summary><p>Sonst werden Werte doppelt gezählt.</p></details></article>
+<article class="e" data-k="frage mengen schnitt vereinigung differenz"><h3>6. A = {1,2,3}, B = {2,3,4}. Bestimme Schnitt-, Vereinigungs- und Differenzmenge A \ B.</h3><details><summary>Lösung zeigen</summary><p>Schnitt {2, 3}; Vereinigung {1, 2, 3, 4}; Differenz {1}.</p></details></article>
+<article class="e" data-k="frage filter mindestens 25 höchstens 40 bereich"><h3>7. Wie lautet der Filter für mindestens 25 und höchstens 40?</h3><details><summary>Lösung zeigen</summary><p>&gt;=25 und &lt;=40. Beim Spezialfilter die gleiche Überschrift zweimal nebeneinander.</p></details></article>
+<article class="e" data-k="frage kriterienbereich bern mindestens 18 oder thun"><h3>8. Erstelle den Kriterienbereich: Bern UND mindestens 18, ODER Thun.</h3><details><summary>Lösung zeigen</summary><p>Wohnort | Alter. Erste Zeile: Bern | &gt;=18. Zweite Zeile: Thun | leer.</p></details></article>
+<article class="e" data-k="frage autofilter brasilien top 4"><h3>9. Warum reicht der Autofilter für «Brasilien unter den Top 4» nicht direkt aus?</h3><details><summary>Lösung zeigen</summary><p>Vier verschiedene Platz-Spalten müssen mit ODER verknüpft werden. Der Autofilter verknüpft verschiedene Spalten immer mit UND.</p></details></article>
+<article class="e" data-k="frage skalen automarken schulnoten temperatur gewicht"><h3>10. Ordne Automarken, Schulnoten, °C und Gewicht den vier Skalen zu.</h3><details><summary>Lösung zeigen</summary><p>Nominal, ordinal, Intervall, Verhältnis.</p></details></article>
+<article class="e" data-k="frage modus median mittelwert 2 4 4 6 9"><h3>11. Bestimme Modus, Median und Mittelwert für 2, 4, 4, 6, 9.</h3><details><summary>Lösung zeigen</summary><p>Modus 4, Median 4, Mittelwert 5.</p></details></article>
+<article class="e" data-k="frage diagrammtyp zeitverlauf blasendiagramm"><h3>12. Welcher Diagrammtyp eignet sich für Zeitverläufe? Was zeigt ein Blasendiagramm?</h3><details><summary>Lösung zeigen</summary><p>Liniendiagramm. Das Blasendiagramm zeigt drei Zahlenmerkmale: X, Y und Blasengrösse.</p></details></article>
+<article class="e" data-k="frage zusatz leere kriterienzeile alle datensätze"><h3>13. Was passiert, wenn im Kriterienbereich eine komplett leere Zeile mitmarkiert ist? <span class="z">Zusatz</span></h3><details><summary>Lösung zeigen</summary><p>Es erscheinen alle Datensätze, denn eine leere Zeile bedeutet: keine Bedingung.</p></details></article>
+<article class="e" data-k="frage zusatz skalen postleitzahl platzierung jahreszahl zuschauerzahl"><h3>14. Ordne zu: Postleitzahl, Platzierung, Jahreszahl, Zuschauerzahl. <span class="z">Zusatz</span></h3><details><summary>Lösung zeigen</summary><p>Nominal, ordinal, Intervall, Verhältnis.</p></details></article>
+<article class="e" data-k="frage zusatz kriterien lesen italien nicht brasilien"><h3>15. Kriterien: Sieger = Italien, 2. Platz = &lt;&gt;Brasilien. Was zeigt der Filter? <span class="z">Zusatz</span></h3><details><summary>Lösung zeigen</summary><p>Alle Turniere, die Italien gewann und bei denen der Finalgegner nicht Brasilien war.</p></details></article>
+<article class="e" data-k="frage zusatz median gerade anzahl 3 8 1 6"><h3>16. Bestimme den Median von 3, 8, 1, 6. <span class="z">Zusatz</span></h3><details><summary>Lösung zeigen</summary><p>Sortiert 1, 3, 6, 8. Median = (3 + 6) / 2 = 4,5.</p></details></article>
+<article class="e" data-k="frage zusatz anteile kreisdiagramm"><h3>17. Welches Diagramm zeigt Anteile am Gesamtumsatz? <span class="z">Zusatz</span></h3><details><summary>Lösung zeigen</summary><p>Ein Kreisdiagramm, weil alle Teile zusammen 100 % ergeben.</p></details></article>
+<article class="e" data-k="frage zusatz führende nullen 00125 import text"><h3>18. Nach dem Import steht 125 statt 00125. Warum, und was tust du? <span class="z">Zusatz</span></h3><details><summary>Lösung zeigen</summary><p>Die Spalte wurde als Zahl importiert. Beim Import oder bei Text in Spalten das Datenformat Text wählen.</p></details></article>
+</div>
+</section>
+</main>
+</div>
+
+<footer>
+ <div class="in">
+  <span>Excel-Handbuch: Daten filtern, aufbereiten, auswerten und darstellen. Einträge mit «Zusatz» sind ergänzende Tipps.</span>
+  <a href="#kopf">Nach oben</a>
+ </div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=$('#q'),clr=$('#clr'),info=$('#sinfo'),none=$('#none'),scount=$('#scount');
+const arts=$$('article.e'),secs=$$('section.sec'),links=$$('#toc a');
+
+/* Beschriftungen für gestapelte Tabellen auf dem Handy */
+$$('table.stack').forEach(t=>{
+  const h=t.tHead?Array.from(t.tHead.rows[0].cells).map(c=>c.textContent.trim()):[];
+  Array.from(t.tBodies).forEach(b=>Array.from(b.rows).forEach(r=>Array.from(r.cells).forEach((c,i)=>{c.dataset.l=h[i]||''})));
+});
+
+/* Kopieren */
+const tsv=t=>Array.from(t.rows).map(r=>Array.from(r.cells).map(c=>c.textContent.trim()).join('\t')).join('\n');
+async function copy(txt,btn,el){
+  let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(err){}
+  if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(err){}}
+  if(!btn.dataset.t)btn.dataset.t=btn.textContent;
+  if(ok){btn.textContent='Kopiert ✓';btn.classList.add('ok')}
+  else{if(el){const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}btn.textContent='Markiert: Strg+C'}
+  clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=btn.dataset.t;btn.classList.remove('ok')},1600);
+}
+
+/* Suche */
+function rx(t){
+  let o='';
+  for(let i=0;i<t.length;i++){
+    const c=t[i],two=t.slice(i,i+2);
+    if(two==='ae'){o+='(?:ae|ä)';i++}
+    else if(two==='oe'){o+='(?:oe|ö)';i++}
+    else if(two==='ue'){o+='(?:ue|ü)';i++}
+    else if(two==='ss'){o+='(?:ss|ß)';i++}
+    else if(c==='a')o+='[aä]';
+    else if(c==='o')o+='[oö]';
+    else if(c==='u')o+='[uü]';
+    else if(c==='ä')o+='(?:ä|ae)';
+    else if(c==='ö')o+='(?:ö|oe)';
+    else if(c==='ü')o+='(?:ü|ue)';
+    else o+=c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+  }
+  return o;
+}
+function clearMarks(){$$('mark').forEach(m=>{const p=m.parentNode;m.replaceWith(m.textContent);p.normalize()})}
+function mark(root,re){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('button,svg,textarea,mark,summary')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{
+    const s=n.nodeValue;re.lastIndex=0;
+    if(!re.test(s))return;
+    re.lastIndex=0;
+    const f=document.createDocumentFragment();let i=0,m;
+    while((m=re.exec(s))){
+      if(!m[0]){re.lastIndex++;continue}
+      f.append(s.slice(i,m.index));
+      const k=document.createElement('mark');k.textContent=m[0];f.append(k);
+      i=m.index+m[0].length;
+    }
+    f.append(s.slice(i));n.replaceWith(f);
+  });
+  $$('details',root).forEach(d=>{if(d.querySelector('mark'))d.open=true});
+}
+let was='';
+function run(){
+  const raw=q.value.trim(),v=raw.toLowerCase();
+  clr.hidden=!v;
+  clearMarks();
+  document.body.classList.toggle('srch',!!v);
+  if(!v){
+    arts.forEach(a=>{a.hidden=false});secs.forEach(s=>{s.hidden=false});
+    info.hidden=true;none.hidden=true;links.forEach(l=>l.classList.remove('off'));was='';return;
+  }
+  if(!was)window.scrollTo(0,0);
+  was=v;
+  const parts=v.split(/\s+/).filter(Boolean).map(rx);
+  const res=parts.map(p=>new RegExp(p,'i'));
+  const all=new RegExp(parts.join('|'),'gi');
+  let n=0;
+  arts.forEach(a=>{
+    const hit=res.every(r=>r.test(a.textContent+' '+(a.dataset.k||'')));
+    a.hidden=!hit;
+    if(hit){n++;mark(a,all)}
+  });
+  secs.forEach(s=>{s.hidden=!s.querySelector('article.e:not([hidden])')});
+  links.forEach(l=>{const s=document.getElementById(l.hash.slice(1));l.classList.toggle('off',!s||s.hidden)});
+  info.hidden=false;
+  scount.textContent=(n?(n===1?'1 Eintrag':n+' Einträge'):'Keine Einträge')+' für «'+raw+'»';
+  none.hidden=n>0;
+}
+q.addEventListener('input',run);
+q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur();if(e.key==='Escape'){q.value='';run()}});
+document.addEventListener('keydown',e=>{
+  const tag=(document.activeElement&&document.activeElement.tagName)||'';
+  if((e.key==='/'&&!/INPUT|TEXTAREA/.test(tag))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();q.focus();q.select()}
+});
+
+/* Spezialfilter-Demo */
+const P=[['Max',25,'Bern'],['Anna',17,'Thun'],['Luca',21,'Bern'],['Lisa',30,'Zürich'],['Tim',18,'Bern'],['Noah',16,'Thun']];
+const H=['Name','Alter','Wohnort'];
+const M={
+  und:{h:['Wohnort','Alter'],r:[['Bern','>=18']],t:'Bern UND mindestens 18: Beide Bedingungen stehen nebeneinander in derselben Zeile, also müssen beide zutreffen.'},
+  oder:{h:['Wohnort','Alter'],r:[['Bern',''],['','>=18']],t:'Bern ODER mindestens 18: Die Bedingungen stehen untereinander. Es reicht, wenn eine Zeile zutrifft.'},
+  kombi:{h:['Wohnort','Alter'],r:[['Bern','>=18'],['Thun','']],t:'Bern ab 18 ODER Thun in jedem Alter: UND innerhalb einer Zeile, ODER zwischen den Zeilen.'},
+  bis:{h:['Alter','Alter'],r:[['>=18','<=30']],t:'Alter von 18 bis 30: Dieselbe Überschrift steht zweimal nebeneinander, beide Grenzen gelten gleichzeitig.'}
+};
+function ok(v,c){
+  if(c==='')return true;
+  const m=/^(>=|<=|<>|>|<|=)?(.*)$/.exec(c),op=m[1]||'',w=m[2];
+  if(typeof v==='number'&&w!==''&&!isNaN(w)){const n=Number(w);return op==='>='?v>=n:op==='<='?v<=n:op==='>'?v>n:op==='<'?v<n:op==='<>'?v!==n:v===n}
+  const a=String(v).toLowerCase(),b=w.toLowerCase();
+  return op==='<>'?a!==b:op==='='?a===b:a.startsWith(b);
+}
+const sheet=(t,cols,rows)=>'<div class="sh"><div class="sht">'+esc(t)+'</div><div class="scroll"><table class="ms"><thead><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(r.k||'')+'"><th class="'+(r.n||'')+'">'+(i+1)+'</th>'+r.c.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>';
+function demo(k){
+  const m=M[k];
+  $$('.seg [data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===k)));
+  const hit=P.map(p=>{for(let i=0;i<m.r.length;i++){if(m.h.every((h,j)=>ok(p[H.indexOf(h)],m.r[i][j])))return i}return -1});
+  const out=P.map((p,i)=>({c:p,k:'k'+hit[i]})).filter((x,i)=>hit[i]>-1);
+  const ec=['E','F','G'].slice(0,m.h.length),cr='$E$1:$'+ec[ec.length-1]+'$'+(m.r.length+1);
+  $('#sheets').innerHTML=
+    sheet('Liste A1:C7',['A','B','C'],[{c:H,k:'hd'}].concat(P.map((p,i)=>({c:p,k:hit[i]>-1?'k'+hit[i]:'no'}))))+
+    sheet('Kriterien '+cr.replace(/\$/g,''),ec,[{c:m.h,k:'hd'}].concat(m.r.map((r,i)=>({c:r,n:'k'+i}))))+
+    '<div class="sh dlg"><div class="sht">Spezialfilter</div><div class="bd"><span class="rad">Liste an gleicher Stelle filtern</span><span class="rad on">An eine andere Stelle kopieren</span><div class="fld"><span>Listenbereich</span><span class="box">$A$1:$C$7</span><span>Kriterienbereich</span><span class="box">'+esc(cr)+'</span><span>Kopieren nach</span><span class="box">$H$1</span></div><span class="cbx">Keine Duplikate</span><span class="okb">OK</span></div></div>'+
+    sheet('Ergebnis ab H1',['H','I','J'],[{c:H,k:'hd'}].concat(out));
+  $('#dex').textContent=m.t;
+  $('#dnames').textContent=out.length+' Treffer: '+out.map(x=>x.c[0]).join(', ');
+  $('#dcp').dataset.c=[m.h].concat(m.r).map(r=>r.join('\t')).join('\n');
+}
+demo('und');
+
+/* Klicks */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.cp');
+  if(b){
+    let el=null,txt='';
+    if(b.dataset.c!=null)txt=b.dataset.c;
+    else if(b.closest('.cw')){el=b.closest('.cw').querySelector('table');txt=tsv(el)}
+    else if(b.closest('.f')){el=b.closest('.f').querySelector('code');txt=el.textContent}
+    copy(txt,b,el);return;
+  }
+  const c=e.target.closest('.chip');
+  if(c){q.value=c.dataset.q;run();window.scrollTo(0,0);return}
+  const m=e.target.closest('.seg [data-m]');
+  if(m){demo(m.dataset.m);return}
+  if(e.target.closest('#clr,#sclr')){q.value='';run();q.focus()}
+});
+
+/* Land in WM-Vorlagen */
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.matches('[data-land]')){const v=t.value.trim()||t.defaultValue;$$('.land',t.closest('article')).forEach(c=>{c.textContent=v})}
+});
+
+/* Zahlenbereich für Kenngrössen */
+const rng=$('#rng');
+rng.addEventListener('input',()=>{const v=rng.value.replace(/\s+/g,'').toUpperCase()||'A2:A10';$$('.rv').forEach(s=>{s.textContent=v})});
+
+/* Schnellrechner */
+const nums=$('#nums'),nout=$('#nout');
+const fmt=x=>String(Math.round(x*10000)/10000).replace('.',',');
+function calc(){
+  const vals=[];
+  nums.value.split(/[;\t\n]+|,\s+|\s+/).filter(Boolean).forEach(t=>{
+    t=t.replace(/['’]/g,'');
+    ((t.match(/,/g)||[]).length>1?t.split(','):[t]).forEach(p=>{const x=parseFloat(p.replace(',','.'));if(!isNaN(x))vals.push(x)});
+  });
+  if(!vals.length){nout.innerHTML='<p class="mut">Noch keine Zahlen erkannt.</p>';return}
+  const s=vals.slice().sort((a,b)=>a-b),n=s.length,sum=vals.reduce((a,b)=>a+b,0);
+  const med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+  const cnt=new Map();vals.forEach(v=>cnt.set(v,(cnt.get(v)||0)+1));
+  const mx=Math.max(...cnt.values()),mo=Array.from(cnt).filter(x=>x[1]===mx).map(x=>x[0]);
+  const mode=mx<2?'#NV':fmt(mo[0])+(mo.length>1?' (auch '+mo.slice(1).map(fmt).join('; ')+')':'');
+  const rows=[['Anzahl',n],['Summe',fmt(sum)],['Minimum',fmt(s[0])],['Maximum',fmt(s[n-1])],['Spannweite',fmt(s[n-1]-s[0])],['Mittelwert',fmt(sum/n)],['Median',fmt(med)],['Modus',mode]];
+  nout.innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join('')+'<p class="mut">Sortiert: '+esc(s.map(fmt).join('; '))+(mx<2?'. #NV heisst: Kein Wert kommt mehrfach vor.':'')+'</p>';
+}
+nums.addEventListener('input',calc);
+calc();
+
+/* aktives Kapitel markieren */
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+en.target.id))})},{rootMargin:'-25% 0px -65% 0px'});
+secs.forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
